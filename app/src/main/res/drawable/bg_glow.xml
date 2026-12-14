@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Soft receipt-green light behind the splash mark -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <gradient android:type="radial" android:gradientRadius="50%p"
+        android:startColor="#333DDC97" android:centerColor="#103DDC97" android:endColor="#003DDC97" />
+</shape>

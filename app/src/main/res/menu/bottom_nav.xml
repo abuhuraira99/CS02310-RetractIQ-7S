@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Four tabs of the bottom navigation (Lab 6), each with a vector icon -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_home" android:icon="@drawable/ic_home" android:title="@string/tab_home" />
+    <item android:id="@+id/nav_cases" android:icon="@drawable/ic_cases" android:title="@string/tab_cases" />
+    <item android:id="@+id/nav_owners" android:icon="@drawable/ic_owners" android:title="@string/tab_owners" />
+    <item android:id="@+id/nav_profile" android:icon="@drawable/ic_person" android:title="@string/tab_profile" />
+</menu>

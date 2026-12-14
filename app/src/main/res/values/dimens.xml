@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- One spacing rhythm on a 4dp grid -->
+    <dimen name="gutter">20dp</dimen>
+    <dimen name="space_xl">24dp</dimen>
+
+    <!-- Shapes -->
+    <dimen name="radius_card">22dp</dimen>
+    <dimen name="radius_control">14dp</dimen>
+
+    <!-- The postmark comes in three exact sizes -->
+    <dimen name="postmark_mark">26dp</dimen>
+    <dimen name="postmark_hero">96dp</dimen>
+
+    <dimen name="button_height">54dp</dimen>
+    <dimen name="list_bottom_space">120dp</dimen>
+</resources>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        "Return Receipt" palette: certified mail at night.
+        Card stock and ink are neutral greens; receipt green is the only brand ink.
+        Status colours are used only inside postmarks and list ring marks.
+    -->
+
+    <!-- Card stock -->
+    <color name="stock_ground">#0B110E</color>
+    <color name="stock_card">#121A16</color>
+    <color name="stock_raised">#18221D</color>
+    <color name="stock_field">#141D18</color>
+    <color name="hairline">#22302A</color>
+    <color name="perforation">#3B5045</color>
+
+    <!-- Ink -->
+    <color name="ink">#E9EFE9</color>
+    <color name="ink_muted">#9AAEA3</color>
+    <color name="ink_faint">#6F8479</color>
+    <color name="ink_disabled">#4A5A51</color>
+
+    <!-- Receipt green, the brand ink -->
+    <color name="receipt_green">#3DDC97</color>
+    <color name="receipt_green_pressed">#2BB57A</color>
+    <color name="receipt_green_deep">#1F8A5C</color>
+    <color name="on_receipt_green">#04150D</color>
+    <color name="receipt_wash">#1F3DDC97</color>
+    <color name="nav_indicator">#1C2822</color>
+    <color name="receipt_glow">#553DDC97</color>
+
+    <!-- Postmark inks, one per case status -->
+    <color name="status_new">#FF6B57</color>
+    <color name="status_sent">#FFB347</color>
+    <color name="status_replied">#5ED3F3</color>
+    <color name="status_agreed">#7FB2FF</color>
+    <color name="status_submitted">#B69CFF</color>
+    <color name="status_cleared">#3DDC97</color>
+    <color name="status_refused">#8E9A94</color>
+    <color name="status_noreply">#E0925A</color>
+
+    <!-- Feedback -->
+    <color name="error">#FF7A66</color>
+    <color name="error_wash">#24FF7A66</color>
+    <color name="due_amber">#FFB347</color>
+
+    <!-- Used by the launcher icon and notification accent -->
+    <color name="teal_500">#3DDC97</color>
+    <color name="transparent">#00000000</color>
+</resources>

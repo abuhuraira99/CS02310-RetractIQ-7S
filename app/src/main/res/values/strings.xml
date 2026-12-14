@@ -1,0 +1,116 @@
+<resources>
+    <string name="app_name">RetractIQ</string>
+    <string name="tagline">Turn IP complaints into retractions, on time.</string>
+
+    <!-- Tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_cases">Cases</string>
+    <string name="tab_owners">Owners</string>
+    <string name="tab_profile">Profile</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Every complaint,\nsigned for.</string>
+    <string name="welcome_body">Log an IP complaint, send the retraction request from your own Gmail, and get nudged on day 3, 7 and 14 until the rights owner takes it back.</string>
+    <string name="create_account">Create account</string>
+    <string name="have_account">I already have an account</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_sub">Sign in to see what is due today.</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="remember_me">Remember my email</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="sign_in">Sign in</string>
+    <string name="no_account">New to RetractIQ?</string>
+    <string name="sign_up_link">Create an account</string>
+
+    <!-- Sign up -->
+    <string name="signup_title">Open your account</string>
+    <string name="signup_sub">One account works for one store or fifty.</string>
+    <string name="full_name">Full name</string>
+    <string name="company">Store or agency name</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="role_reseller">Reseller</string>
+    <string name="role_agency">Agency</string>
+    <string name="password_hint">6+ characters with at least one number</string>
+    <string name="terms_note">Templates are polite requests, not legal advice. You stay responsible for what you send.</string>
+
+    <!-- Home -->
+    <string name="recent_cases">Recent cases</string>
+    <string name="see_all">See all</string>
+    <string name="tally_open">Open</string>
+    <string name="tally_due">Due</string>
+    <string name="tally_oldest">Oldest</string>
+    <string name="tally_rate">Rate</string>
+
+    <!-- Cases -->
+    <string name="cases_title">Cases</string>
+    <string name="search_cases">Search owner, ASIN or complaint ID</string>
+    <string name="new_case">New case</string>
+    <string name="filter_all">All</string>
+    <string name="filter_due">Due</string>
+    <string name="filter_new">New</string>
+    <string name="filter_waiting">Waiting</string>
+    <string name="filter_agreed">Agreed</string>
+    <string name="filter_closed">Closed</string>
+    <string name="sort_newest">Newest first</string>
+    <string name="sort_oldest">Oldest first</string>
+    <string name="sort_owner">Owner A to Z</string>
+    <string name="empty_cases_title">No cases yet</string>
+    <string name="empty_cases_body">When Amazon flags a listing, log the complaint here and we will plan every follow-up for you.</string>
+    <string name="empty_filter_title">Nothing matches</string>
+    <string name="empty_filter_body">Try another filter or clear the search.</string>
+    <string name="log_first_case">Log your first case</string>
+    <string name="clear_filters">Clear filters</string>
+
+    <!-- Case form -->
+    <string name="form_new_title">New case</string>
+    <string name="form_edit_title">Edit case</string>
+    <string name="section_complaint">Complaint</string>
+    <string name="section_owner">Rights owner</string>
+    <string name="section_notes">Store and notes</string>
+    <string name="complaint_id">Amazon complaint ID</string>
+    <string name="asins">ASINs (comma separated)</string>
+    <string name="complaint_type">Complaint type</string>
+    <string name="owner_name">Rights owner name</string>
+    <string name="owner_email">Rights owner email</string>
+    <string name="store_name">Your store</string>
+    <string name="notes">Notes (optional)</string>
+    <string name="save_case">Save case</string>
+    <string name="save_changes">Save changes</string>
+
+    <!-- Case detail -->
+    <string name="edit_case">Edit case</string>
+    <string name="delete_case">Delete case</string>
+    <string name="write_email">Write email</string>
+    <string name="move_case">Move the case</string>
+    <string name="timeline">Timeline</string>
+    <string name="delete_title">Delete this case?</string>
+    <string name="delete_body">The case, its timeline and its reminders will be removed. This cannot be undone.</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Templates -->
+    <string name="templates_title">Choose an email</string>
+    <string name="open_in_gmail">Open in Gmail</string>
+    <string name="suggested">Suggested</string>
+
+    <!-- Owners -->
+    <string name="owners_title">Rights owners</string>
+    <string name="search_owners">Search rights owners</string>
+    <string name="owners_note">Shared by every RetractIQ user. Only owner names and counts are shared. Starter figures are sample data.</string>
+    <string name="your_history">Your cases with this owner</string>
+    <string name="no_history">You have no cases with this owner yet.</string>
+
+    <!-- Profile -->
+    <string name="edit_profile">Edit profile</string>
+    <string name="email_signature">Email signature</string>
+    <string name="reminders">Follow-up reminders</string>
+    <string name="reminders_sub">Day 3, 7 and 14 after a request</string>
+    <string name="demo_mode">Demo mode</string>
+    <string name="demo_mode_sub">Reminders fire after minutes instead of days</string>
+    <string name="log_out">Log out</string>
+    <string name="delete_account">Delete account</string>
+    <string name="not_legal_advice">RetractIQ is a tracker, not legal advice. For serious cases, talk to a lawyer.</string>
+</resources>

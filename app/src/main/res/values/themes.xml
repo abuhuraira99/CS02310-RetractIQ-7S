@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        One app theme (Material 3, dark). Every screen inherits it, so colours, fonts and
+        component shapes stay the same everywhere.
+    -->
+    <style name="Base.Theme.RetractIQ" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/receipt_green</item>
+        <item name="colorOnPrimary">@color/on_receipt_green</item>
+        <item name="colorPrimaryContainer">@color/receipt_wash</item>
+        <item name="colorOnPrimaryContainer">@color/receipt_green</item>
+        <item name="colorSecondary">@color/receipt_green</item>
+        <item name="colorOnSecondary">@color/on_receipt_green</item>
+        <item name="colorSecondaryContainer">@color/receipt_wash</item>
+        <item name="colorOnSecondaryContainer">@color/ink</item>
+        <item name="colorSurface">@color/stock_ground</item>
+        <item name="colorSurfaceContainerLowest">@color/stock_ground</item>
+        <item name="colorSurfaceContainerLow">@color/stock_card</item>
+        <item name="colorSurfaceContainer">@color/stock_card</item>
+        <item name="colorSurfaceContainerHigh">@color/stock_raised</item>
+        <item name="colorSurfaceContainerHighest">@color/stock_raised</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorOnSurfaceVariant">@color/ink_muted</item>
+        <item name="colorOutline">@color/perforation</item>
+        <item name="colorOutlineVariant">@color/hairline</item>
+        <item name="colorError">@color/error</item>
+        <!-- Keep surfaces neutral: no green tint on raised dialogs and sheets -->
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="android:colorBackground">@color/stock_ground</item>
+        <item name="android:windowBackground">@color/stock_ground</item>
+        <item name="android:statusBarColor" tools:ignore="NewApi">@color/stock_ground</item>
+        <item name="android:navigationBarColor" tools:ignore="NewApi">@color/stock_ground</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorHighlight">@color/receipt_glow</item>
+        <item name="android:textCursorDrawable">@drawable/cursor_green</item>
+        <item name="fontFamily">@font/overpass</item>
+        <item name="android:fontFamily">@font/overpass</item>
+
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Receipt.Headline</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Receipt.Title</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Receipt.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Receipt.BodyInk</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Receipt.Body</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Receipt.Button</item>
+
+        <item name="textInputStyle">@style/Widget.Receipt.TextInputLayout</item>
+        <item name="materialButtonStyle">@style/Widget.Receipt.Button</item>
+        <item name="chipStyle">@style/Widget.Receipt.Chip</item>
+        <item name="materialSwitchStyle">@style/Widget.Receipt.Switch</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Receipt.Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Receipt.BottomSheet</item>
+        <item name="popupMenuStyle">@style/Widget.Receipt.PopupMenu</item>
+        <item name="android:dropDownListViewStyle">@style/Widget.Receipt.DropDownList</item>
+    </style>
+
+    <style name="Theme.RetractIQ" parent="Base.Theme.RetractIQ" />
+
+    <!-- The splash screen draws on the same card stock so there is no flash of white -->
+    <style name="Theme.RetractIQ.Splash" parent="Theme.RetractIQ">
+        <item name="android:windowBackground">@color/stock_ground</item>
+    </style>
+
+    <!-- ================= Text ================= -->
+
+    <style name="TextAppearance.Receipt.Display" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/overpass_extrabold</item>
+        <item name="android:fontFamily">@font/overpass_extrabold</item>
+        <item name="android:textSize">31sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:lineSpacingMultiplier">1.02</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="TextAppearance.Receipt.Headline" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/overpass_extrabold</item>
+        <item name="android:fontFamily">@font/overpass_extrabold</item>
+        <item name="android:textSize">25sp</item>
+        <item name="android:letterSpacing">-0.015</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="TextAppearance.Receipt.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/overpass_bold</item>
+        <item name="android:fontFamily">@font/overpass_bold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="TextAppearance.Receipt.TitleSmall" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/overpass_bold</item>
+        <item name="android:fontFamily">@font/overpass_bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="TextAppearance.Receipt.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/overpass_regular</item>
+        <item name="android:fontFamily">@font/overpass_regular</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:lineSpacingExtra">3sp</item>
+        <item name="android:textColor">@color/ink_muted</item>
+    </style>
+
+    <style name="TextAppearance.Receipt.BodyInk" parent="TextAppearance.Receipt.Body">
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="TextAppearance.Receipt.Meta" parent="TextAppearance.Receipt.Body">
+        <item name="android:textSize">13sp</item>
+        <item name="android:lineSpacingExtra">2sp</item>
+    </style>
+
+    <style name="TextAppearance.Receipt.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/overpass_semibold</item>
+        <item name="android:fontFamily">@font/overpass_semibold</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/ink_muted</item>
+    </style>
+
+    <!-- Section heads such as "Recent cases": small caps-style, tracked -->
+    <style name="TextAppearance.Receipt.Section" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/overpass_bold</item>
+        <item name="android:fontFamily">@font/overpass_bold</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/ink_faint</item>
+    </style>
+
+    <style name="TextAppearance.Receipt.Mono" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/overpass_mono_regular</item>
+        <item name="android:fontFamily">@font/overpass_mono_regular</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:textColor">@color/ink_muted</item>
+    </style>
+
+    <style name="TextAppearance.Receipt.MonoStrong" parent="TextAppearance.Receipt.Mono">
+        <item name="fontFamily">@font/overpass_mono_semibold</item>
+        <item name="android:fontFamily">@font/overpass_mono_semibold</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="TextAppearance.Receipt.Button" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/overpass_bold</item>
+        <item name="android:fontFamily">@font/overpass_bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <!-- ================= Components ================= -->
+
+    <!-- Primary action: solid receipt green, dark ink, springs when pressed -->
+    <style name="Widget.Receipt.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="backgroundTint">@color/btn_primary_bg</item>
+        <item name="android:textColor">@color/btn_primary_text</item>
+        <item name="iconTint">@color/on_receipt_green</item>
+        <item name="android:textAppearance">@style/TextAppearance.Receipt.Button</item>
+        <item name="cornerRadius">@dimen/radius_control</item>
+        <item name="rippleColor">#33FFFFFF</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
+    </style>
+
+    <!-- Secondary action: hairline outline on card stock -->
+    <style name="Widget.Receipt.Button.Outline" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="strokeColor">@color/perforation</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="iconTint">@color/ink</item>
+        <item name="android:textAppearance">@style/TextAppearance.Receipt.Button</item>
+        <item name="cornerRadius">@dimen/radius_control</item>
+        <item name="rippleColor">#1FFFFFFF</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
+    </style>
+
+    <style name="Widget.Receipt.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/receipt_green</item>
+        <item name="android:textAppearance">@style/TextAppearance.Receipt.Button</item>
+        <item name="rippleColor">@color/receipt_wash</item>
+    </style>
+
+    <!-- Fields: filled card-stock boxes; the outline turns receipt green on focus -->
+    <style name="Widget.Receipt.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/stock_field</item>
+        <item name="boxStrokeColor">@color/field_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxCornerRadiusTopStart">@dimen/radius_control</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_control</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_control</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_control</item>
+        <item name="hintTextColor">@color/receipt_green</item>
+        <item name="android:textColorHint">@color/ink_faint</item>
+        <item name="startIconTint">@color/field_icon</item>
+        <item name="endIconTint">@color/ink_faint</item>
+        <item name="boxStrokeErrorColor">@color/error</item>
+        <item name="errorTextColor">@color/error</item>
+        <item name="errorIconTint">@color/error</item>
+        <item name="helperTextTextColor">@color/ink_faint</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Receipt.Field</item>
+    </style>
+
+    <style name="Widget.Receipt.TextInputLayout.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxBackgroundColor">@color/stock_field</item>
+        <item name="boxStrokeColor">@color/field_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxCornerRadiusTopStart">@dimen/radius_control</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_control</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_control</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_control</item>
+        <item name="hintTextColor">@color/receipt_green</item>
+        <item name="android:textColorHint">@color/ink_faint</item>
+        <item name="startIconTint">@color/field_icon</item>
+        <item name="endIconTint">@color/ink_faint</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Receipt.Field</item>
+    </style>
+
+    <style name="ThemeOverlay.Receipt.Field" parent="">
+        <item name="colorPrimary">@color/receipt_green</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="editTextStyle">@style/Widget.Receipt.EditText</item>
+        <item name="autoCompleteTextViewStyle">@style/Widget.Receipt.AutoComplete</item>
+    </style>
+
+    <style name="Widget.Receipt.EditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/overpass_regular</item>
+    </style>
+
+    <style name="Widget.Receipt.AutoComplete" parent="Widget.Material3.AutoCompleteTextView.OutlinedBox">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/overpass_regular</item>
+        <item name="android:popupBackground">@drawable/bg_popup</item>
+    </style>
+
+    <!-- Filter chips: hairline outline, receipt wash when selected -->
+    <style name="Widget.Receipt.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="chipStrokeColor">@color/chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textAppearance">@style/TextAppearance.Receipt.Label</item>
+        <item name="chipCornerRadius">999dp</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="rippleColor">@color/receipt_wash</item>
+        <item name="ensureMinTouchTargetSize">true</item>
+    </style>
+
+    <style name="Widget.Receipt.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="trackTint">@color/switch_track</item>
+        <item name="thumbTint">@color/switch_thumb</item>
+        <item name="trackDecorationTint">@color/transparent</item>
+    </style>
+
+    <style name="Widget.Receipt.PopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup</item>
+    </style>
+
+    <style name="Widget.Receipt.DropDownList" parent="Widget.AppCompat.ListView.DropDown">
+        <item name="android:divider">@color/hairline</item>
+    </style>
+
+    <!-- Dialogs: raised stock, 26dp corners, destructive button in red -->
+    <style name="ThemeOverlay.Receipt.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/stock_raised</item>
+        <item name="colorSurfaceContainerHigh">@color/stock_raised</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="colorPrimary">@color/receipt_green</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Receipt.Dialog</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/Receipt.DialogTitle</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/Receipt.DialogBody</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Receipt.DialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Receipt.DialogButton.Quiet</item>
+    </style>
+
+    <style name="ThemeOverlay.Receipt.Dialog.Destructive">
+        <item name="buttonBarPositiveButtonStyle">@style/Receipt.DialogButton.Danger</item>
+    </style>
+
+    <style name="ShapeAppearance.Receipt.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">26dp</item>
+    </style>
+
+    <style name="Receipt.DialogTitle" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textAppearance">@style/TextAppearance.Receipt.Title</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="Receipt.DialogBody" parent="MaterialAlertDialog.Material3.Body.Text">
+        <item name="android:textAppearance">@style/TextAppearance.Receipt.Body</item>
+        <item name="android:textColor">@color/ink_muted</item>
+    </style>
+
+    <style name="Receipt.DialogButton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/receipt_green</item>
+        <item name="android:textAppearance">@style/TextAppearance.Receipt.Button</item>
+    </style>
+
+    <style name="Receipt.DialogButton.Quiet">
+        <item name="android:textColor">@color/ink_muted</item>
+    </style>
+
+    <style name="Receipt.DialogButton.Danger">
+        <item name="android:textColor">@color/error</item>
+    </style>
+
+    <style name="ThemeOverlay.Receipt.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Receipt.BottomSheet</item>
+    </style>
+
+    <style name="Widget.Receipt.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/stock_raised</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Receipt.Sheet</item>
+    </style>
+
+    <style name="ShapeAppearance.Receipt.Sheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">26dp</item>
+        <item name="cornerSizeTopRight">26dp</item>
+    </style>
+
+    <!-- Bottom navigation: card stock, receipt-green indicator pill -->
+    <style name="Widget.Receipt.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="paddingBottomSystemWindowInsets">false</item>
+        <item name="itemIconTint">@color/nav_item</item>
+        <item name="itemTextColor">@color/nav_item</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Receipt.NavIndicator</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.Receipt.NavLabel</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.Receipt.NavLabel</item>
+        <item name="itemRippleColor">@color/transparent</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Widget.Receipt.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/nav_indicator</item>
+        <item name="android:width">56dp</item>
+        <item name="android:height">32dp</item>
+    </style>
+
+    <style name="TextAppearance.Receipt.NavLabel" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/overpass_semibold</item>
+        <item name="android:fontFamily">@font/overpass_semibold</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- Card that holds one receipt -->
+    <style name="Widget.Receipt.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/stock_card</item>
+        <item name="cardCornerRadius">@dimen/radius_card</item>
+        <item name="strokeColor">@color/hairline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="rippleColor">#14FFFFFF</item>
+    </style>
+
+    <style name="Widget.Receipt.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/stock_ground</item>
+        <item name="titleTextAppearance">@style/TextAppearance.Receipt.TitleSmall</item>
+        <item name="titleTextColor">@color/ink</item>
+        <item name="navigationIconTint">@color/ink</item>
+    </style>
+</resources>

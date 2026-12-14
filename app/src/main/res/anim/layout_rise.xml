@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RecyclerView rows rise one after another (Lab 7 list, first load) -->
+<layoutAnimation xmlns:android="http://schemas.android.com/apk/res/android"
+    android:animation="@anim/item_rise"
+    android:animationOrder="normal"
+    android:delay="12%" />
