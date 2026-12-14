@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    One timeline event (Realtime Database, Lab 9): date | rail with a ring | what happened.
+    The rail below each ring is longer when more days passed before the next event.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingEnd="20dp">
+
+    <LinearLayout
+        android:layout_width="58dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="1dp">
+
+        <TextView
+            android:id="@+id/tlDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Receipt.MonoStrong"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/tlTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Receipt.Mono"
+            android:textColor="@color/ink_faint"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="28dp"
+        android:layout_height="match_parent">
+
+        <View
+            android:id="@+id/tlRail"
+            android:layout_width="1.5dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="18dp"
+            android:background="@color/hairline" />
+
+        <View
+            android:id="@+id/tlRing"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="2dp"
+            android:background="@drawable/ring_mark" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tlTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Receipt.TitleSmall"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/tlNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.Receipt.Meta" />
+
+        <!-- Its height grows with the days until the next event -->
+        <View
+            android:id="@+id/tlGap"
+            android:layout_width="match_parent"
+            android:layout_height="22dp" />
+    </LinearLayout>
+</LinearLayout>
