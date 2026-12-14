@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cases tab (Labs 7 and 12): search, filter, sort and the full case list -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/gutter"
+            android:paddingTop="14dp"
+            android:paddingEnd="10dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/cases_title"
+                android:textAppearance="@style/TextAppearance.Receipt.Display" />
+
+            <ImageButton
+                android:id="@+id/btnSort"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Sort cases"
+                android:src="@drawable/ic_sort"
+                app:tint="@color/ink" />
+        </LinearLayout>
+
+        <include
+            android:id="@+id/casesSearch"
+            layout="@layout/view_search"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="16dp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:clipToPadding="false"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipsStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:checkedChip="@id/chipAll"
+                app:chipSpacingHorizontal="8dp"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip android:id="@+id/chipAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/filter_all" />
+                <com.google.android.material.chip.Chip android:id="@+id/chipDue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/filter_due" />
+                <com.google.android.material.chip.Chip android:id="@+id/chipNew" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/filter_new" />
+                <com.google.android.material.chip.Chip android:id="@+id/chipWaiting" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/filter_waiting" />
+                <com.google.android.material.chip.Chip android:id="@+id/chipAgreed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/filter_agreed" />
+                <com.google.android.material.chip.Chip android:id="@+id/chipClosed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/filter_closed" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/casesCount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/gutter"
+            android:paddingTop="4dp"
+            android:paddingEnd="@dimen/gutter"
+            android:paddingBottom="6dp"
+            android:textAppearance="@style/TextAppearance.Receipt.Mono"
+            android:textColor="@color/ink_faint"
+            android:textSize="12sp" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerCases"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:layoutAnimation="@anim/layout_rise"
+                android:paddingBottom="@dimen/list_bottom_space" />
+
+            <include
+                android:id="@+id/casesEmpty"
+                layout="@layout/view_empty_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginBottom="60dp"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabAdd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="98dp"
+        android:text="@string/new_case"
+        android:textAppearance="@style/TextAppearance.Receipt.Button"
+        android:textColor="@color/on_receipt_green"
+        app:backgroundTint="@color/receipt_green"
+        app:icon="@drawable/ic_add"
+        app:iconTint="@color/on_receipt_green"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Receipt.Circle" />
+</FrameLayout>
