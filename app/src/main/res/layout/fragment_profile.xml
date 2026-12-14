@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Profile tab: profile from Firestore, settings in SharedPreferences (Lab 8), logout, delete account -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:paddingBottom="@dimen/list_bottom_space">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/profileHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="28dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/profileAvatar"
+                android:layout_width="84dp"
+                android:layout_height="84dp"
+                android:contentDescription="Profile photo"
+                android:padding="2dp"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Receipt.Circle"
+                app:strokeColor="@color/perforation"
+                app:strokeWidth="1dp" />
+
+            <TextView
+                android:id="@+id/profileName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:textAppearance="@style/TextAppearance.Receipt.Title"
+                android:textSize="22sp" />
+
+            <TextView
+                android:id="@+id/profileEmail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textAppearance="@style/TextAppearance.Receipt.Mono" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEditProfile"
+                style="@style/Widget.Receipt.Button.Outline"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginTop="14dp"
+                android:minHeight="44dp"
+                android:text="@string/edit_profile"
+                app:icon="@drawable/ic_edit"
+                app:iconSize="18dp" />
+        </LinearLayout>
+
+        <TextView style="@style/Receipt.SectionHead" android:text="Account" />
+
+        <LinearLayout style="@style/Receipt.SettingsGroup">
+
+            <LinearLayout style="@style/Receipt.SettingsRow">
+                <ImageView style="@style/Receipt.SettingsIcon" android:src="@drawable/ic_business" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Store or agency" android:textAppearance="@style/TextAppearance.Receipt.BodyInk" />
+                <TextView android:id="@+id/valueCompany" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="170dp" android:ellipsize="end" android:maxLines="1" android:textAppearance="@style/TextAppearance.Receipt.Body" />
+            </LinearLayout>
+            <View style="@style/Receipt.SettingsDivider" />
+            <LinearLayout style="@style/Receipt.SettingsRow">
+                <ImageView style="@style/Receipt.SettingsIcon" android:src="@drawable/ic_person" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Account type" android:textAppearance="@style/TextAppearance.Receipt.BodyInk" />
+                <TextView android:id="@+id/valueRole" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Receipt.Body" />
+            </LinearLayout>
+            <View style="@style/Receipt.SettingsDivider" />
+            <LinearLayout style="@style/Receipt.SettingsRow">
+                <ImageView style="@style/Receipt.SettingsIcon" android:src="@drawable/ic_clock" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Member since" android:textAppearance="@style/TextAppearance.Receipt.BodyInk" />
+                <TextView android:id="@+id/valueSince" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Receipt.Mono" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView style="@style/Receipt.SectionHead" android:text="Email" />
+
+        <LinearLayout style="@style/Receipt.SettingsGroup">
+            <LinearLayout android:id="@+id/rowSignature" style="@style/Receipt.SettingsRow" android:paddingTop="12dp" android:paddingBottom="12dp">
+                <ImageView style="@style/Receipt.SettingsIcon" android:src="@drawable/ic_edit" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="12dp" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/email_signature" android:textAppearance="@style/TextAppearance.Receipt.BodyInk" />
+                    <TextView android:id="@+id/valueSignature" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:maxLines="2" android:ellipsize="end" android:textAppearance="@style/TextAppearance.Receipt.Meta" />
+                </LinearLayout>
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:contentDescription="@null" android:src="@drawable/ic_chevron_right" app:tint="@color/ink_faint" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView style="@style/Receipt.SectionHead" android:text="Reminders" />
+
+        <LinearLayout style="@style/Receipt.SettingsGroup">
+            <LinearLayout style="@style/Receipt.SettingsRow" android:paddingTop="10dp" android:paddingBottom="10dp">
+                <ImageView style="@style/Receipt.SettingsIcon" android:src="@drawable/ic_bell" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="12dp" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/reminders" android:textAppearance="@style/TextAppearance.Receipt.BodyInk" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/reminders_sub" android:textAppearance="@style/TextAppearance.Receipt.Meta" />
+                </LinearLayout>
+                <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchReminders" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <View style="@style/Receipt.SettingsDivider" />
+            <LinearLayout style="@style/Receipt.SettingsRow" android:paddingTop="10dp" android:paddingBottom="10dp">
+                <ImageView style="@style/Receipt.SettingsIcon" android:src="@drawable/ic_bolt" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="12dp" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/demo_mode" android:textAppearance="@style/TextAppearance.Receipt.BodyInk" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/demo_mode_sub" android:textAppearance="@style/TextAppearance.Receipt.Meta" />
+                </LinearLayout>
+                <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchDemo" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <View style="@style/Receipt.SettingsDivider" />
+            <LinearLayout android:id="@+id/rowSampleCases" style="@style/Receipt.SettingsRow">
+                <ImageView style="@style/Receipt.SettingsIcon" android:src="@drawable/ic_add" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Add sample cases" android:textAppearance="@style/TextAppearance.Receipt.BodyInk" />
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:contentDescription="@null" android:src="@drawable/ic_chevron_right" app:tint="@color/ink_faint" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="32dp"
+            android:text="Settings are saved on this phone with SharedPreferences."
+            android:textAppearance="@style/TextAppearance.Receipt.Meta"
+            android:textColor="@color/ink_faint"
+            android:textSize="12sp" />
+
+        <LinearLayout style="@style/Receipt.SettingsGroup" android:layout_marginTop="26dp">
+            <TextView
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:text="@string/log_out"
+                android:textAppearance="@style/TextAppearance.Receipt.TitleSmall" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Receipt.SettingsGroup" android:layout_marginTop="12dp">
+            <TextView
+                android:id="@+id/btnDeleteAccount"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:text="@string/delete_account"
+                android:textAppearance="@style/TextAppearance.Receipt.TitleSmall"
+                android:textColor="@color/error" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/profileFooter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingStart="32dp"
+            android:paddingTop="22dp"
+            android:paddingEnd="32dp"
+            android:text="@string/not_legal_advice"
+            android:textAppearance="@style/TextAppearance.Receipt.Meta"
+            android:textColor="@color/ink_faint"
+            android:textSize="12sp" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
