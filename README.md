@@ -34,6 +34,8 @@ Semester project for Mobile Application Development (CS02310), BS Software Engin
 
 Repository: https://github.com/abuhuraira99/RetractIQ
 
+The full project document (aim, objectives, scope, use cases, architecture, testing and screenshots) is in [`docs/report/RetractIQ_Project_Document.pdf`](docs/report/RetractIQ_Project_Document.pdf).
+
 ## Contents
 
 - [Features](#features)
@@ -199,8 +201,10 @@ RetractIQ/
 │       └── test/java/com/retractiq/app/    JUnit tests for the logic layer
 ├── docs/
 │   ├── diagrams/                     draw.io sources and PNG exports
+│   ├── report/                       the project document (PDF)
 │   └── screenshots/                  emulator screenshots of every screen
 ├── gradle/libs.versions.toml         library versions in one place
+├── DESIGN.md                         design system: colours, type, shapes, components
 └── PRODUCT.md                        product brief: users, purpose, constraints
 ```
 
@@ -241,6 +245,8 @@ Every screen was also tested by hand on a Pixel 9 emulator (Android 16): sign up
 The visual design is called Return Receipt. It treats every retraction request like certified mail at night: dark card stock, bone-coloured ink, one receipt green for actions, and status colours that only appear inside circular postmarks and small ring marks. Each status change stamps a dated postmark that lands with a small turn. Cards that hold a case are cut by a perforated tear line with half-circle notches, and the required wave background is drawn as the wavy cancellation lines a post office prints beside a stamp.
 
 Before any layout was built, the inspiration came from browsing real products and galleries in a browser and reading their measured values: Copilot Money, Linear, Mercury, Raycast, Flighty, Revolut, Apple Wallet and the public Mobbin galleries. The motion curves, press timings and dense list rows in the app are taken from those measurements.
+
+The full set of colours, type styles, shapes and component rules is written down in [`DESIGN.md`](DESIGN.md).
 
 ## Screenshots
 
