@@ -249,7 +249,7 @@
         <item name="android:popupBackground">@drawable/bg_popup</item>
     </style>
 
-    <!-- Filter chips: hairline outline, receipt wash when selected -->
+    <!-- Filter chips: hairline outline, ink fill with dark text when selected -->
     <style name="Widget.Receipt.Chip" parent="Widget.Material3.Chip.Filter">
         <item name="chipBackgroundColor">@color/chip_bg</item>
         <item name="chipStrokeColor">@color/chip_stroke</item>
