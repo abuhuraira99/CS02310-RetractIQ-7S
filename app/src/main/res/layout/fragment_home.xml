@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home tab: what is due today, the next pickup, the tally, recent cases -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/homeScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:paddingBottom="@dimen/list_bottom_space">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Top row: wordmark and avatar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/gutter"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:contentDescription="@null"
+                android:src="@drawable/logo_mark" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:text="@string/app_name"
+                android:textAppearance="@style/TextAppearance.Receipt.TitleSmall" />
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/homeAvatar"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_avatar"
+                android:contentDescription="Profile"
+                android:padding="1dp"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Receipt.Circle"
+                app:strokeColor="@color/perforation"
+                app:strokeWidth="1dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/homeHeadline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:paddingStart="@dimen/gutter"
+            android:paddingEnd="@dimen/gutter"
+            android:textAppearance="@style/TextAppearance.Receipt.Display" />
+
+        <TextView
+            android:id="@+id/homeSub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:paddingStart="@dimen/gutter"
+            android:paddingEnd="@dimen/gutter"
+            android:textAppearance="@style/TextAppearance.Receipt.Body" />
+
+        <!-- Next pickup: the single most urgent case, drawn as a receipt with a stub -->
+        <FrameLayout
+            android:id="@+id/nextWrap"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <!-- A second receipt peeks out behind when more than one action is waiting -->
+            <View
+                android:id="@+id/nextPeek"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="14dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="14dp"
+                android:layout_marginBottom="-10dp"
+                android:background="@drawable/bg_peek"
+                android:visibility="gone" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/nextCard"
+                style="@style/Widget.Receipt.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="118dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="96dp"
+                            android:orientation="vertical"
+                            android:padding="20dp">
+
+                            <TextView
+                                android:id="@+id/nextOwner"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.Receipt.Headline"
+                                android:textSize="23sp" />
+
+                            <TextView
+                                android:id="@+id/nextMeta"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:textAppearance="@style/TextAppearance.Receipt.Meta"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <include
+                            android:id="@+id/nextPostmark"
+                            layout="@layout/view_postmark"
+                            android:layout_width="@dimen/postmark_hero"
+                            android:layout_height="@dimen/postmark_hero"
+                            android:layout_gravity="end|top"
+                            android:layout_marginTop="14dp"
+                            android:layout_marginEnd="14dp"
+                            android:rotation="-10" />
+                    </FrameLayout>
+
+                    <include layout="@layout/view_perforation" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingStart="20dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="20dp"
+                        android:paddingBottom="18dp">
+
+                        <TextView
+                            android:id="@+id/nextTracking"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.Receipt.Mono" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/nextOpen"
+                                style="@style/Widget.Receipt.Button.Outline"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_marginEnd="10dp"
+                                android:layout_weight="1"
+                                android:minHeight="48dp"
+                                android:text="Open case" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/nextAction"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_weight="1"
+                                android:minHeight="48dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
+
+        <!-- Tally strip: one receipt split into four cells by hairlines -->
+        <LinearLayout
+            android:id="@+id/tally"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_tally"
+            android:orientation="horizontal">
+
+            <LinearLayout style="@style/Receipt.TallyCell">
+                <TextView android:id="@+id/tallyOpen" style="@style/Receipt.TallyNumber" />
+                <TextView style="@style/Receipt.TallyLabel" android:text="@string/tally_open" />
+            </LinearLayout>
+            <View style="@style/Receipt.TallyDivider" />
+            <LinearLayout style="@style/Receipt.TallyCell">
+                <TextView android:id="@+id/tallyDue" style="@style/Receipt.TallyNumber" />
+                <TextView style="@style/Receipt.TallyLabel" android:text="@string/tally_due" />
+            </LinearLayout>
+            <View style="@style/Receipt.TallyDivider" />
+            <LinearLayout style="@style/Receipt.TallyCell">
+                <TextView android:id="@+id/tallyOldest" style="@style/Receipt.TallyNumber" />
+                <TextView style="@style/Receipt.TallyLabel" android:text="@string/tally_oldest" />
+            </LinearLayout>
+            <View style="@style/Receipt.TallyDivider" />
+            <LinearLayout style="@style/Receipt.TallyCell">
+                <TextView android:id="@+id/tallyRate" style="@style/Receipt.TallyNumber" />
+                <TextView style="@style/Receipt.TallyLabel" android:text="@string/tally_rate" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/gutter"
+            android:paddingEnd="8dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/recent_cases"
+                android:textAppearance="@style/TextAppearance.Receipt.TitleSmall" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSeeAll"
+                style="@style/Widget.Receipt.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/see_all" />
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerRecent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layoutAnimation="@anim/layout_rise"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never" />
+
+        <TextView
+            android:id="@+id/homeEmptyRecent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:paddingStart="@dimen/gutter"
+            android:paddingEnd="@dimen/gutter"
+            android:text="Cases you log will appear here, newest first."
+            android:textAppearance="@style/TextAppearance.Receipt.Meta"
+            android:visibility="gone" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
