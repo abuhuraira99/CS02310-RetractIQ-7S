@@ -1,0 +1,29 @@
+# Built files
+*.apk
+*.aab
+*.ap_
+*.dex
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+.kotlin
+
+# Gradle and Android Studio
+.gradle/
+/local.properties
+*.iml
+/.idea/
+.DS_Store
+
+# Signing keys and secrets never go to GitHub
+*.jks
+*.keystore
+keystore.properties
+
+# Logs
+*.log
+
+# Local design tooling
+.impeccable/
