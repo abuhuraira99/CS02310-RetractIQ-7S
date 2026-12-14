@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One rights owner: shared numbers (live) and the user's own cases with them (Firestore query) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/stock_ground"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".ui.owners.OwnerDetailActivity">
+
+    <include layout="@layout/view_toolbar" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="40dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/ownerCard"
+                style="@style/Widget.Receipt.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="108dp"
+                            android:orientation="vertical"
+                            android:padding="20dp">
+
+                            <ImageView
+                                android:id="@+id/detailMonogram"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:contentDescription="@null" />
+
+                            <TextView
+                                android:id="@+id/ownerTitle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="14dp"
+                                android:textAppearance="@style/TextAppearance.Receipt.Headline" />
+
+                            <TextView
+                                android:id="@+id/ownerBehaviour"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:textAppearance="@style/TextAppearance.Receipt.Meta"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <include
+                            android:id="@+id/ownerPostmark"
+                            layout="@layout/view_postmark"
+                            android:layout_width="@dimen/postmark_hero"
+                            android:layout_height="@dimen/postmark_hero"
+                            android:layout_gravity="end|top"
+                            android:layout_marginTop="18dp"
+                            android:layout_marginEnd="16dp"
+                            android:rotation="-8" />
+                    </FrameLayout>
+
+                    <include layout="@layout/view_perforation" />
+
+                    <!-- Three numbers, hairlines between them, no charts -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="8dp">
+
+                        <LinearLayout style="@style/Receipt.TallyCell" android:paddingStart="20dp">
+                            <TextView android:id="@+id/statRate" style="@style/Receipt.TallyNumber" android:textSize="28sp" />
+                            <TextView style="@style/Receipt.TallyLabel" android:text="Retracted" />
+                        </LinearLayout>
+                        <View style="@style/Receipt.TallyDivider" />
+                        <LinearLayout style="@style/Receipt.TallyCell" android:paddingStart="16dp">
+                            <TextView android:id="@+id/statDays" style="@style/Receipt.TallyNumber" android:textSize="28sp" />
+                            <TextView style="@style/Receipt.TallyLabel" android:text="Avg days" />
+                        </LinearLayout>
+                        <View style="@style/Receipt.TallyDivider" />
+                        <LinearLayout style="@style/Receipt.TallyCell" android:paddingStart="16dp">
+                            <TextView android:id="@+id/statCases" style="@style/Receipt.TallyNumber" android:textSize="28sp" />
+                            <TextView style="@style/Receipt.TallyLabel" android:text="Cases" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/statSentence"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:paddingBottom="18dp"
+                        android:textAppearance="@style/TextAppearance.Receipt.Meta" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/Receipt.SectionHead"
+                android:paddingStart="@dimen/gutter"
+                android:text="@string/your_history" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
+
+            <TextView
+                android:id="@+id/historyEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/gutter"
+                android:paddingEnd="@dimen/gutter"
+                android:text="@string/no_history"
+                android:textAppearance="@style/TextAppearance.Receipt.Meta"
+                android:visibility="gone" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:paddingStart="@dimen/gutter"
+                android:paddingEnd="@dimen/gutter"
+                android:text="@string/owners_note"
+                android:textAppearance="@style/TextAppearance.Receipt.Meta"
+                android:textColor="@color/ink_faint" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

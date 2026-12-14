@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Owners tab: the shared rights-owner directory, live from Firestore (Lab 10) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/gutter"
+        android:paddingTop="14dp"
+        android:paddingEnd="@dimen/gutter">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/owners_title"
+            android:textAppearance="@style/TextAppearance.Receipt.Display" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="5dp">
+
+            <View
+                android:id="@+id/liveDot"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/dot_live" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="7dp"
+                android:text="LIVE"
+                android:textAppearance="@style/TextAppearance.Receipt.MonoStrong"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:paddingStart="@dimen/gutter"
+        android:paddingEnd="@dimen/gutter"
+        android:text="@string/owners_note"
+        android:textAppearance="@style/TextAppearance.Receipt.Meta" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_tally"
+        android:orientation="horizontal">
+
+        <LinearLayout style="@style/Receipt.TallyCell">
+            <TextView android:id="@+id/dirOwners" style="@style/Receipt.TallyNumber" />
+            <TextView style="@style/Receipt.TallyLabel" android:text="Owners" />
+        </LinearLayout>
+        <View style="@style/Receipt.TallyDivider" />
+        <LinearLayout style="@style/Receipt.TallyCell">
+            <TextView android:id="@+id/dirCases" style="@style/Receipt.TallyNumber" />
+            <TextView style="@style/Receipt.TallyLabel" android:text="Closed cases" />
+        </LinearLayout>
+        <View style="@style/Receipt.TallyDivider" />
+        <LinearLayout style="@style/Receipt.TallyCell">
+            <TextView android:id="@+id/dirRate" style="@style/Receipt.TallyNumber" />
+            <TextView style="@style/Receipt.TallyLabel" android:text="Avg rate" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <include
+        android:id="@+id/ownersSearch"
+        layout="@layout/view_search"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="16dp" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/ownerSort"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        app:checkedChip="@id/sortReports"
+        app:chipSpacingHorizontal="8dp"
+        app:selectionRequired="true"
+        app:singleLine="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.chip.Chip android:id="@+id/sortReports" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Most reports" />
+        <com.google.android.material.chip.Chip android:id="@+id/sortRate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Best rate" />
+        <com.google.android.material.chip.Chip android:id="@+id/sortName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="A to Z" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerOwners"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:layoutAnimation="@anim/layout_rise"
+            android:paddingTop="4dp"
+            android:paddingBottom="@dimen/list_bottom_space" />
+
+        <include
+            android:id="@+id/ownersEmpty"
+            layout="@layout/view_empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginBottom="60dp"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>
