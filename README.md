@@ -32,7 +32,7 @@ Semester project for Mobile Application Development (CS02310), BS Software Engin
 | Abu Huraira | 70145777 |
 | Sania Shafiq | 70146868 |
 
-Repository: https://github.com/abuhuraira99/RetractIQ
+Repository: https://github.com/abuhuraira99/CS02310-RetractIQ-7S
 
 The full project document (aim, objectives, scope, use cases, architecture, testing and screenshots) is in [`docs/report/RetractIQ_Project_Document.pdf`](docs/report/RetractIQ_Project_Document.pdf).
 
@@ -213,15 +213,15 @@ RetractIQ/
 
 You need a current Android Studio that supports Android Gradle Plugin 9.2, the Android 16 (API 36) SDK, and an emulator or phone running Android 8.0 or newer.
 
-1. Clone the repository: `git clone https://github.com/abuhuraira99/RetractIQ.git`
-2. In Android Studio choose File, Open, and select the `RetractIQ` folder.
+1. Clone the repository: `git clone https://github.com/abuhuraira99/CS02310-RetractIQ-7S.git`
+2. In Android Studio choose File, Open, and select the cloned `CS02310-RetractIQ-7S` folder.
 3. Wait for the Gradle sync. The first sync needs internet to download Gradle and the libraries.
 4. Pick an emulator or a phone and press Run.
 5. On the Welcome screen choose Create account and register with any email and a password of six or more characters with a number.
 6. To see the app full of data, open Profile and tap Add sample cases. Six example cases with past dates appear, two of them with a follow-up due.
 7. To watch a reminder fire, turn on Demo mode in Profile, open a New case and mark the request as sent. The day 3 notification arrives after about three minutes.
 
-The project already contains `google-services.json` for its Firebase project, so no Firebase setup is needed to run it. A prebuilt APK is attached to the [latest release](https://github.com/abuhuraira99/RetractIQ/releases/latest).
+The project already contains `google-services.json` for its Firebase project, so no Firebase setup is needed to run it. A prebuilt APK is attached to the [latest release](https://github.com/abuhuraira99/CS02310-RetractIQ-7S/releases/latest).
 
 ## Testing
 
