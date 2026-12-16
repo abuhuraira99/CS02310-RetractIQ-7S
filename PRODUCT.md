@@ -39,7 +39,7 @@ Amazon Seller Central Account Health shows the complaint; the seller copies the 
 
 ## Brand Commitments
 
-Name: RetractIQ. Visual identity is open (owner's choice). Owner's stated feel: futuristic, very smooth, premium, with the calm finish of iOS/macOS apps; unique and experimental rather than templated.
+Name: RetractIQ. Owner's stated feel: very smooth and premium, with the calm finish of iOS/macOS apps; unique rather than templated. In December 2026 the owner rejected the first dark "Return Receipt" look as generic and chose the "Shelf Edge" world (retail shelf-edge labels and markdown stickers) from three sketched directions. Light theme only, by the owner's choice. Label yellow is reserved for what is due now. See DESIGN.md and docs/UI_REBUILD.md.
 
 ## Evidence on Hand
 

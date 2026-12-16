@@ -2,13 +2,13 @@
 
 Turn Amazon IP complaints into retractions, on time.
 
-![Android](https://img.shields.io/badge/Android-Java%2011-3DDC97?logo=android&logoColor=white)
-![minSdk](https://img.shields.io/badge/minSdk-26-0B110E)
-![targetSdk](https://img.shields.io/badge/targetSdk-36-0B110E)
+![Android](https://img.shields.io/badge/Android-Java%2011-141513?logo=android&logoColor=white)
+![minSdk](https://img.shields.io/badge/minSdk-26-141513)
+![targetSdk](https://img.shields.io/badge/targetSdk-36-141513)
 ![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore%20%7C%20Realtime%20DB-FFCA28?logo=firebase&logoColor=black)
-![Material 3](https://img.shields.io/badge/Material%20Components-1.14-0B110E?logo=materialdesign&logoColor=white)
-![Tests](https://img.shields.io/badge/unit%20tests-25%20passing-3DDC97)
-![Lint](https://img.shields.io/badge/lint-0%20errors-3DDC97)
+![Material 3](https://img.shields.io/badge/Material%20Components-1.14-141513?logo=materialdesign&logoColor=white)
+![Tests](https://img.shields.io/badge/unit%20tests-25%20passing-2F6B4F)
+![Lint](https://img.shields.io/badge/lint-0%20errors-2F6B4F)
 
 RetractIQ is a native Android app for Amazon resellers and the agencies that run their stores. When a rights owner files an intellectual-property complaint, the listing can be blocked and the account put at risk. The way out is a retraction, and getting one means writing to the rights owner, following up for days, and making sure they send it to Amazon the way Amazon accepts. Most sellers track this in their inbox and their memory.
 
@@ -111,7 +111,7 @@ Recommended topics that are also covered: notifications with WorkManager, the `P
 | Build | Android Gradle Plugin 9.2.1, Gradle 9.4.1, version catalog |
 | SDK | compileSdk 36.1, targetSdk 36, minSdk 26 |
 | UI | Material Components 1.14 (Material 3 theme), ConstraintLayout, CoordinatorLayout, RecyclerView |
-| Fonts | Overpass and Overpass Mono, SIL Open Font License, bundled in `res/font` |
+| Fonts | Archivo and Red Hat Mono, SIL Open Font License, bundled in `res/font` as static weights |
 | Authentication | Firebase Authentication (email and password) |
 | Main database | Cloud Firestore (cases, profiles, shared directory) |
 | Activity log | Firebase Realtime Database (case timelines) |
@@ -129,7 +129,7 @@ Firestore keeps an offline copy of the user's data, so cases are still there aft
 The app has four layers and each one only calls the layer below it.
 
 1. Activities and fragments draw the screens and react to taps. They never talk to Firebase directly except for sign in and sign up.
-2. Adapters turn lists of models into RecyclerView rows. Small helpers (`Postmark`, `Stepper`, `Motion`) keep the visual code out of the screens.
+2. Adapters turn lists of models into RecyclerView rows. Small helpers (`Tags`, `Stepper`, `Motion`) keep the visual code out of the screens.
 3. Plain Java logic decides what is allowed and what comes next: `StatusRules`, `CaseActions`, `NextAction`, `FollowUpMath`, `TemplateFiller` and `InputRules`. None of it imports Android UI classes, which is why it can be unit tested on a computer.
 4. Data classes wrap one store each: `CaseRepository` and `UserRepository` for Firestore, `OwnerDirectory` for the shared collection, `TimelineLog` for the Realtime Database, `SessionPrefs` for SharedPreferences and `FollowUpScheduler` for WorkManager.
 
@@ -196,13 +196,14 @@ RetractIQ/
 │       │   │       │                       TemplatePickerActivity, TemplateAdapter
 │       │   │       ├── owners/             OwnersFragment, OwnerAdapter, OwnerDetailActivity
 │       │   │       ├── profile/            ProfileFragment, EditProfileActivity
-│       │   │       └── common/             Postmark, Stepper, Motion, PerforationView, DateText
+│       │   │       └── common/             Tags, Stepper, Motion, DateText
 │       │   └── res/                  layouts, drawables, fonts, colours, themes, animations
 │       └── test/java/com/retractiq/app/    JUnit tests for the logic layer
 ├── docs/
 │   ├── diagrams/                     draw.io sources and PNG exports
 │   ├── report/                       the project document (PDF)
-│   └── screenshots/                  emulator screenshots of every screen
+│   ├── screenshots/                  emulator screenshots of every screen
+│   └── UI_REBUILD.md                 why and how the interface was rebuilt, and what it affects
 ├── gradle/libs.versions.toml         library versions in one place
 ├── DESIGN.md                         design system: colours, type, shapes, components
 └── PRODUCT.md                        product brief: users, purpose, constraints
@@ -242,11 +243,13 @@ Every screen was also tested by hand on a Pixel 9 emulator (Android 16): sign up
 
 ## Design
 
-The visual design is called Return Receipt. It treats every retraction request like certified mail at night: dark card stock, bone-coloured ink, one receipt green for actions, and status colours that only appear inside circular postmarks and small ring marks. Each status change stamps a dated postmark that lands with a small turn. Cards that hold a case are cut by a perforated tear line with half-circle notches, and the required wave background is drawn as the wavy cancellation lines a post office prints beside a stamp.
+The visual design is called Shelf Edge. It borrows from the shelf-edge labels and markdown stickers in the store aisles where resellers source their stock. Each case is a white label on a light grey shelf. Its age is printed like a price, a big condensed number with a small raised "d", in a fixed column on the right. Its status is a small square tag, and the edges of up to two earlier tags peek out behind it, so a case that has moved further carries a thicker stack. When a case changes status, the new tag drops onto the stack and settles.
 
-Before any layout was built, the inspiration came from browsing real products and galleries in a browser and reading their measured values: Copilot Money, Linear, Mercury, Raycast, Flighty, Revolut, Apple Wallet and the public Mobbin galleries. The motion curves, press timings and dense list rows in the app are taken from those measurements.
+Colour is kept for meaning. Label yellow marks only what is due now: the Home "due now" label, the sticker behind a due age, and the follow-up button on a due case. Markdown red is for errors and destructive actions. Each status has its own ink (blue for sent, ochre for replied and agreed, green for submitted and cleared, red for refused, grey dashed for no reply), and the tag always carries the status word as well, so colour is never the only signal. Everything else is ink on white or grey. Type is Archivo for the interface, a condensed heavy cut of Archivo for ages and counts, and Red Hat Mono for complaint IDs, ASINs and dates. The course's wave background is the wavy die-cut edge of a sticker roll.
 
-The full set of colours, type styles, shapes and component rules is written down in [`DESIGN.md`](DESIGN.md).
+The interface was rebuilt in December 2026. The first version used a dark "Return Receipt" theme, and on review it looked generic and templated rather than designed. The rebuild followed a round of research into well-made reference apps, published checklists of patterns that make an interface look templated, and how ticket trackers and follow-up tools present due work. [`docs/UI_REBUILD.md`](docs/UI_REBUILD.md) explains the reasons, the research, every changed file, and how the change was tested.
+
+The full set of colours, type styles, shapes and component rules is in [`DESIGN.md`](DESIGN.md).
 
 ## Screenshots
 
