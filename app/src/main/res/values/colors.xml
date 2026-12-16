@@ -1,50 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--
-        "Return Receipt" palette: certified mail at night.
-        Card stock and ink are neutral greens; receipt green is the only brand ink.
-        Status colours are used only inside postmarks and list ring marks.
+        "Shelf Edge" palette: the shelf-edge labels and markdown stickers in the aisles
+        resellers source from. A light shelf-rail grey ground, white labels, near-black ink.
+        Label yellow means one thing only: what is due now (plus the brand mark).
+        Markdown red means overdue, an error or a destructive action.
     -->
 
-    <!-- Card stock -->
-    <color name="stock_ground">#0B110E</color>
-    <color name="stock_card">#121A16</color>
-    <color name="stock_raised">#18221D</color>
-    <color name="stock_field">#141D18</color>
-    <color name="hairline">#22302A</color>
-    <color name="perforation">#3B5045</color>
+    <!-- Shelf and labels -->
+    <color name="shelf">#ECEDE8</color>
+    <color name="shelf_deep">#E2E3DC</color>
+    <color name="label">#FFFFFF</color>
+    <color name="label_field">#F8F8F5</color>
+    <color name="rule">#E1E2DB</color>
+    <color name="rule_strong">#C4C6BD</color>
 
     <!-- Ink -->
-    <color name="ink">#E9EFE9</color>
-    <color name="ink_muted">#9AAEA3</color>
-    <color name="ink_faint">#6F8479</color>
-    <color name="ink_disabled">#4A5A51</color>
+    <color name="ink">#141513</color>
+    <color name="ink_2">#55574F</color>
+    <color name="ink_3">#6E7068</color>
+    <color name="ink_disabled">#A9ABA2</color>
+    <color name="ink_pressed">#2C2E2A</color>
 
-    <!-- Receipt green, the brand ink -->
-    <color name="receipt_green">#3DDC97</color>
-    <color name="receipt_green_pressed">#2BB57A</color>
-    <color name="receipt_green_deep">#1F8A5C</color>
-    <color name="on_receipt_green">#04150D</color>
-    <color name="receipt_wash">#1F3DDC97</color>
-    <color name="nav_indicator">#1C2822</color>
-    <color name="receipt_glow">#553DDC97</color>
+    <!-- Label yellow: due now -->
+    <color name="signal">#FFD23F</color>
+    <color name="signal_pressed">#F0C22C</color>
 
-    <!-- Postmark inks, one per case status -->
-    <color name="status_new">#FF6B57</color>
-    <color name="status_sent">#FFB347</color>
-    <color name="status_replied">#5ED3F3</color>
-    <color name="status_agreed">#7FB2FF</color>
-    <color name="status_submitted">#B69CFF</color>
-    <color name="status_cleared">#3DDC97</color>
-    <color name="status_refused">#8E9A94</color>
-    <color name="status_noreply">#E0925A</color>
+    <!-- Markdown red: overdue, errors, destructive -->
+    <color name="markdown">#C8341D</color>
+    <color name="markdown_wash">#FBE9E4</color>
 
-    <!-- Feedback -->
-    <color name="error">#FF7A66</color>
-    <color name="error_wash">#24FF7A66</color>
-    <color name="due_amber">#FFB347</color>
+    <!-- Status inks: the outline and word of each status tag -->
+    <color name="status_new">#141513</color>
+    <color name="status_sent">#2D5B8C</color>
+    <color name="status_replied">#8A5A00</color>
+    <color name="status_agreed">#8A5A00</color>
+    <color name="status_submitted">#2F6B4F</color>
+    <color name="status_cleared">#2F6B4F</color>
+    <color name="status_refused">#C8341D</color>
+    <color name="status_noreply">#6E7068</color>
 
-    <!-- Used by the launcher icon and notification accent -->
-    <color name="teal_500">#3DDC97</color>
+    <!-- Selection and system -->
+    <color name="selection">#66FFD23F</color>
+    <color name="nav_indicator">#E2E3DC</color>
     <color name="transparent">#00000000</color>
 </resources>

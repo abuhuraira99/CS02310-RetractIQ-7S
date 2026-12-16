@@ -3,15 +3,17 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/templateCard"
-    style="@style/Widget.Receipt.Card"
+    style="@style/Widget.Shelf.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="16dp"
-    android:layout_marginTop="5dp"
-    android:layout_marginEnd="16dp"
-    android:layout_marginBottom="5dp"
-    app:cardBackgroundColor="@color/stock_raised"
-    app:cardCornerRadius="16dp">
+    android:layout_marginStart="@dimen/gutter"
+    android:layout_marginTop="4dp"
+    android:layout_marginEnd="@dimen/gutter"
+    android:layout_marginBottom="4dp"
+    app:cardBackgroundColor="@color/label"
+    app:cardCornerRadius="@dimen/radius_control"
+    app:strokeColor="@color/rule_strong"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -30,7 +32,7 @@
             android:layout_height="22dp"
             android:contentDescription="@null"
             android:src="@drawable/ic_mail"
-            app:tint="@color/ink_muted" />
+            app:tint="@color/ink_2" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -43,7 +45,7 @@
                 android:id="@+id/templateName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.Receipt.TitleSmall"
+                android:textAppearance="@style/TextAppearance.Shelf.TitleSmall"
                 android:textSize="15.5sp" />
 
             <TextView
@@ -51,21 +53,20 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:textAppearance="@style/TextAppearance.Receipt.Meta" />
+                android:textAppearance="@style/TextAppearance.Shelf.Meta" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/templateSuggested"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_pill"
-            android:paddingStart="10dp"
+            android:background="@drawable/bg_tag_edge"
+            android:backgroundTint="@color/shelf_deep"
+            android:paddingStart="6dp"
             android:paddingTop="4dp"
-            android:paddingEnd="10dp"
+            android:paddingEnd="6dp"
             android:paddingBottom="4dp"
             android:text="@string/suggested"
-            android:textAppearance="@style/TextAppearance.Receipt.Label"
-            android:textColor="@color/receipt_green"
-            android:textSize="12sp" />
+            android:textAppearance="@style/TextAppearance.Shelf.Tag" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

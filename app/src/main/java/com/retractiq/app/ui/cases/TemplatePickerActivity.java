@@ -146,9 +146,9 @@ public class TemplatePickerActivity extends AppCompatActivity {
     private CharSequence highlight(String body) {
         SpannableStringBuilder sb = new SpannableStringBuilder(body);
         String[] values = {record.getComplaintId(), record.getAsins(), record.getOwnerName(), record.getStoreName()};
-        Typeface mono = ResourcesCompat.getFont(this, R.font.overpass_mono_semibold);
-        int bg = ContextCompat.getColor(this, R.color.stock_raised);
-        int fg = ContextCompat.getColor(this, R.color.receipt_green);
+        Typeface mono = ResourcesCompat.getFont(this, R.font.redhat_mono_medium);
+        int bg = ContextCompat.getColor(this, R.color.shelf_deep);
+        int fg = ContextCompat.getColor(this, R.color.ink);
         for (String value : values) {
             if (value == null || value.trim().isEmpty()) continue;
             int start = body.indexOf(value.trim());

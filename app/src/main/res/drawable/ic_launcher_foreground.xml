@@ -1,14 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Adaptive icon foreground: the mark inside the 66dp safe zone of the 108dp canvas -->
+<!-- Adaptive icon foreground: the return arrow inside the 66dp safe zone -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:strokeColor="#3DDC97" android:strokeWidth="3"
-        android:pathData="M54,24a30,30 0,1 1,0,60a30,30 0,1 1,0,-60" />
-    <path android:strokeColor="#803DDC97" android:strokeWidth="1.2"
-        android:pathData="M54,29.5a24.5,24.5 0,1 1,0,49a24.5,24.5 0,1 1,0,-49" />
-    <path android:strokeColor="#E9EFE9" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"
-        android:pathData="M42.5,50H58a8.5,8.5 0,0 1,0,17H48.5" />
-    <path android:strokeColor="#E9EFE9" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"
-        android:pathData="M49,43.5L42.5,50L49,56.5" />
+    <path android:strokeColor="#141513" android:strokeWidth="6.5" android:strokeLineCap="square"
+        android:pathData="M41,49H60a10,10 0,0 1,0,20H48" />
+    <path android:strokeColor="#141513" android:strokeWidth="6.5" android:strokeLineCap="square"
+        android:pathData="M48.5,40.5L40,49L48.5,57.5" />
 </vector>

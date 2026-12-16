@@ -77,7 +77,8 @@ public class TimelineAdapter extends RecyclerView.Adapter<TimelineAdapter.EventH
 
             int color = ContextCompat.getColor(itemView.getContext(),
                     CaseStatus.fromName(event.getStatus()).getColorRes());
-            com.retractiq.app.ui.common.Postmark.ring(ring, color, 2f);
+            // The newest event is a filled mark, older ones are outlined
+            com.retractiq.app.ui.common.Tags.marker(ring, color, getBindingAdapterPosition() == 0);
             rail.setVisibility(last ? View.INVISIBLE : View.VISIBLE);
 
             // 22dp minimum, plus 8dp for every day of waiting, up to 150dp

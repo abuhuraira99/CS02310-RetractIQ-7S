@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/stock_ground"
+    android:background="@color/shelf"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
     tools:context=".ui.cases.CaseFormActivity">
@@ -33,7 +33,7 @@
                 android:paddingStart="@dimen/gutter"
                 android:paddingEnd="@dimen/gutter"
                 android:text="@string/form_new_title"
-                android:textAppearance="@style/TextAppearance.Receipt.Display" />
+                android:textAppearance="@style/TextAppearance.Shelf.Display" />
 
             <TextView
                 android:id="@+id/formSub"
@@ -43,14 +43,17 @@
                 android:paddingStart="@dimen/gutter"
                 android:paddingEnd="@dimen/gutter"
                 android:text="Copy the details from Account Health in Seller Central."
-                android:textAppearance="@style/TextAppearance.Receipt.Body" />
+                android:textAppearance="@style/TextAppearance.Shelf.Body" />
 
-            <TextView style="@style/Receipt.SectionHead" android:text="@string/section_complaint" />
+            <TextView style="@style/Shelf.SectionHead" android:text="@string/section_complaint" />
 
             <LinearLayout
                 android:id="@+id/groupComplaint"
-                style="@style/Receipt.SettingsGroup"
-                android:padding="16dp">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/gutter"
+                android:paddingEnd="@dimen/gutter">
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/layoutComplaintId"
@@ -63,7 +66,7 @@
                         android:id="@+id/inputComplaintId"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/overpass_mono_regular"
+                        android:fontFamily="@font/redhat_mono_regular"
                         android:inputType="number"
                         android:maxLength="15" />
                 </com.google.android.material.textfield.TextInputLayout>
@@ -81,13 +84,13 @@
                         android:id="@+id/inputAsins"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/overpass_mono_regular"
+                        android:fontFamily="@font/redhat_mono_regular"
                         android:inputType="textCapCharacters|textNoSuggestions" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/layoutType"
-                    style="@style/Widget.Receipt.TextInputLayout.Dropdown"
+                    style="@style/Widget.Shelf.TextInputLayout.Dropdown"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -102,12 +105,15 @@
                 </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
 
-            <TextView style="@style/Receipt.SectionHead" android:text="@string/section_owner" />
+            <TextView style="@style/Shelf.SectionHead" android:text="@string/section_owner" />
 
             <LinearLayout
                 android:id="@+id/groupOwner"
-                style="@style/Receipt.SettingsGroup"
-                android:padding="16dp">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/gutter"
+                android:paddingEnd="@dimen/gutter">
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/layoutOwner"
@@ -129,7 +135,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_pill"
+                    android:background="@drawable/bg_label_rounded"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingStart="12dp"
@@ -142,16 +148,16 @@
                         android:id="@+id/ownerHintRing"
                         android:layout_width="12dp"
                         android:layout_height="12dp"
-                        android:background="@drawable/ring_mark" />
+                        android:background="@drawable/bg_tag_edge" />
 
                     <TextView
                         android:id="@+id/ownerHintText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
-                        android:textAppearance="@style/TextAppearance.Receipt.Mono"
+                        android:textAppearance="@style/TextAppearance.Shelf.Meta"
                         android:textColor="@color/ink"
-                        android:textSize="12sp" />
+                        android:textSize="13.5sp" />
                 </LinearLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -170,12 +176,15 @@
                 </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
 
-            <TextView style="@style/Receipt.SectionHead" android:text="@string/section_notes" />
+            <TextView style="@style/Shelf.SectionHead" android:text="@string/section_notes" />
 
             <LinearLayout
                 android:id="@+id/groupNotes"
-                style="@style/Receipt.SettingsGroup"
-                android:padding="16dp">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/gutter"
+                android:paddingEnd="@dimen/gutter">
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/layoutStore"
@@ -199,7 +208,7 @@
                     android:hint="@string/notes"
                     app:counterEnabled="true"
                     app:counterMaxLength="300"
-                    app:counterTextColor="@color/ink_faint"
+                    app:counterTextColor="@color/ink_3"
                     app:startIconDrawable="@drawable/ic_notes">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -219,10 +228,10 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_nav_top"
-        android:paddingStart="16dp"
+        android:background="@drawable/bg_rule_top"
+        android:paddingStart="@dimen/gutter"
         android:paddingTop="12dp"
-        android:paddingEnd="16dp"
+        android:paddingEnd="@dimen/gutter"
         android:paddingBottom="16dp">
 
         <com.google.android.material.button.MaterialButton

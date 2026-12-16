@@ -125,7 +125,7 @@ public class ProfileFragment extends Fragment {
 
     /** Online avatar loaded with Glide (Lab 4), with local images while loading or offline. */
     private void loadAvatar(String fullName) {
-        String url = "https://ui-avatars.com/api/?size=256&bold=true&background=18221D&color=3DDC97&name="
+        String url = "https://ui-avatars.com/api/?size=256&bold=true&background=141513&color=FFFFFF&name="
                 + Uri.encode(fullName);
         Glide.with(this).load(url).placeholder(R.drawable.bg_avatar).error(R.drawable.ic_person)
                 .circleCrop().into(avatar);
@@ -196,7 +196,7 @@ public class ProfileFragment extends Fragment {
     private void confirmDeleteAccount() {
         View content = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_delete_account, null);
         MaterialCheckBox check = content.findViewById(R.id.checkConfirmDelete);
-        AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Receipt_Dialog_Destructive)
+        AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Shelf_Dialog_Destructive)
                 .setTitle("Delete your account?")
                 .setView(content)
                 .setNegativeButton(R.string.cancel, null)

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Status tag stack (the signature mark): the current tag in front, with the edges of up to two
+    earlier tags peeking out above and to the right. Tags.bindStack() draws the whole stack as one
+    layered background on the TextView, so it always fits its word.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:id="@+id/tagFront"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:paddingStart="6dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="4dp"
+        android:textAppearance="@style/TextAppearance.Shelf.Tag" />
+</FrameLayout>

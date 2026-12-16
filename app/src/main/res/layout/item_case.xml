@@ -1,105 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One case in a RecyclerView (Lab 7): a receipt strip in a MaterialCardView -->
+<!--
+    One case in a RecyclerView (Lab 7): a full-bleed white shelf label in a square-cornered MaterialCardView (Lab 7 CardView). Owner on top, the status
+    tag stack and store under it, the age set like a price in a fixed right-hand column.
+-->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/caseCard"
-    style="@style/Widget.Receipt.Card"
+    style="@style/Widget.Shelf.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="16dp"
-    android:layout_marginTop="4dp"
-    android:layout_marginEnd="16dp"
-    android:layout_marginBottom="4dp"
-    app:cardCornerRadius="18dp">
+    app:cardCornerRadius="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:minHeight="72dp"
-        android:orientation="horizontal"
-        android:paddingStart="14dp"
-        android:paddingTop="12dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="12dp">
-
-        <!-- Ring mark: the smallest postmark, coloured by status; ringed again when due -->
-        <FrameLayout
-            android:layout_width="34dp"
-            android:layout_height="34dp">
-
-            <View
-                android:id="@+id/caseDueRing"
-                android:layout_width="34dp"
-                android:layout_height="34dp"
-                android:background="@drawable/ring_due"
-                android:visibility="invisible" />
-
-            <View
-                android:id="@+id/caseRing"
-                android:layout_width="@dimen/postmark_mark"
-                android:layout_height="@dimen/postmark_mark"
-                android:layout_gravity="center"
-                android:background="@drawable/ring_mark" />
-
-            <TextView
-                android:id="@+id/caseRingText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:fontFamily="@font/overpass_extrabold"
-                android:includeFontPadding="false"
-                android:textSize="10sp" />
-        </FrameLayout>
+        android:orientation="vertical">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:gravity="center_vertical"
+            android:minHeight="76dp"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/gutter"
+            android:paddingTop="12dp"
+            android:paddingEnd="@dimen/gutter"
+            android:paddingBottom="12dp">
 
-            <TextView
-                android:id="@+id/caseOwner"
-                android:layout_width="match_parent"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:textAppearance="@style/TextAppearance.Receipt.TitleSmall"
-                android:textSize="15.5sp" />
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/caseMeta"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:textAppearance="@style/TextAppearance.Receipt.Meta" />
-        </LinearLayout>
+                <TextView
+                    android:id="@+id/caseOwner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.Shelf.TitleSmall" />
 
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:gravity="end"
-            android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/caseAge"
+                    <include
+                        android:id="@+id/caseTag"
+                        layout="@layout/view_tag_stack" />
+
+                    <TextView
+                        android:id="@+id/caseMeta"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginTop="3dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textAppearance="@style/TextAppearance.Shelf.Meta" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFeatureSettings="tnum"
-                android:textAppearance="@style/TextAppearance.Receipt.MonoStrong" />
+                android:layout_marginStart="12dp"
+                android:gravity="end"
+                android:minWidth="64dp"
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/caseAsin"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:textAppearance="@style/TextAppearance.Receipt.Mono"
-                android:textColor="@color/ink_faint"
-                android:textSize="11sp" />
+                <TextView
+                    android:id="@+id/caseAge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="4dp"
+                    android:paddingTop="2dp"
+                    android:paddingEnd="4dp"
+                    android:paddingBottom="2dp"
+                    android:textAppearance="@style/TextAppearance.Shelf.Price" />
+
+                <TextView
+                    android:id="@+id/caseAsin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:textAppearance="@style/TextAppearance.Shelf.Mono"
+                    android:textColor="@color/ink_3"
+                    android:textSize="11sp" />
+            </LinearLayout>
         </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="@dimen/gutter"
+            android:background="@color/rule" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

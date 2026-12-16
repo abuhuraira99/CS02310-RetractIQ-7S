@@ -89,10 +89,10 @@ public class SignUpActivity extends AppCompatActivity {
 
     /** Colours the four segments: red, amber, green, bright green. */
     private void showStrength(int score) {
-        int[] colors = {R.color.error, R.color.due_amber, R.color.receipt_green_deep, R.color.receipt_green};
+        int[] colors = {R.color.markdown, R.color.status_replied, R.color.status_cleared, R.color.ink};
         for (int i = 0; i < strength.length; i++) {
             boolean on = i < score;
-            int color = ContextCompat.getColor(this, on ? colors[Math.max(score - 1, 0)] : R.color.hairline);
+            int color = ContextCompat.getColor(this, on ? colors[Math.max(score - 1, 0)] : R.color.rule);
             strength[i].setBackgroundTintList(android.content.res.ColorStateList.valueOf(color));
             if (on) {
                 strength[i].setPivotX(0f);

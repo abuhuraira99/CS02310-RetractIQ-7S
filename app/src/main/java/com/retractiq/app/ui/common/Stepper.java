@@ -1,7 +1,6 @@
 package com.retractiq.app.ui.common;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
@@ -13,11 +12,11 @@ import com.retractiq.app.R;
 import com.retractiq.app.model.CaseStatus;
 
 /**
- * Builds the six-step progress line of the case detail screen in code:
- * ring - line - ring - line - ... - ring.
+ * Builds the six-step progress rule of the case detail screen in code: six square segments
+ * in a row, like the divisions on a shelf ruler.
  *
- * Passed steps are filled receipt green, the current step is a larger ring in the status
- * colour, future steps are hollow hairline rings. The lines fill one after another.
+ * Passed steps are solid ink, the current step is filled in its status ink, future steps are
+ * light rule. A refused or unanswered case stops where it ended and the rest stays empty.
  */
 public final class Stepper {
 
@@ -33,67 +32,41 @@ public final class Stepper {
         int current = status.getStep();
         // A refused or unanswered case stopped after "Request sent" or "Replied"
         if (current < 0) current = status == CaseStatus.REFUSED ? 2 : 1;
-        boolean sideExit = status.getStep() < 0;
 
-        int green = ContextCompat.getColor(ctx, R.color.receipt_green);
-        int hair = ContextCompat.getColor(ctx, R.color.perforation);
+        int ink = ContextCompat.getColor(ctx, R.color.ink);
+        int empty = ContextCompat.getColor(ctx, R.color.rule);
         int statusColor = ContextCompat.getColor(ctx, status.getColorRes());
 
         for (int i = 0; i < 6; i++) {
             boolean done = i < current || (i == current && status == CaseStatus.CLEARED);
             boolean isCurrent = i == current && status != CaseStatus.CLEARED;
 
-            View node = new View(ctx);
-            int size = (int) ((isCurrent ? 18 : 11) * d);
+            View segment = new View(ctx);
             GradientDrawable shape = new GradientDrawable();
-            shape.setShape(GradientDrawable.OVAL);
-            if (done) {
-                shape.setColor(green);
-            } else if (isCurrent) {
-                shape.setColor(ContextCompat.getColor(ctx, R.color.stock_card));
-                shape.setStroke((int) (3 * d), statusColor);
-            } else {
-                shape.setStroke((int) (1.5f * d), hair);
-            }
-            node.setBackground(shape);
-            row.addView(node, new LinearLayout.LayoutParams(size, size));
+            shape.setCornerRadius(1 * d);
+            shape.setColor(done ? (status == CaseStatus.CLEARED ? statusColor : ink)
+                    : isCurrent ? statusColor : empty);
+            segment.setBackground(shape);
 
-            if (i < 5) {
-                View line = new View(ctx);
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, (int) (2 * d), 1f);
-                lp.leftMargin = (int) (4 * d);
-                lp.rightMargin = (int) (4 * d);
-                line.setBackgroundColor(i < current ? green : hair);
-                if (sideExit && i >= current) line.setAlpha(0.35f);
-                row.addView(line, lp);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, (int) (6 * d), 1f);
+            if (i > 0) lp.leftMargin = (int) (3 * d);
+            row.addView(segment, lp);
 
-                // Passed lines draw themselves from left to right, one after another
-                if (i < current) {
-                    line.setPivotX(0f);
-                    line.setScaleX(0f);
-                    line.animate().scaleX(1f).setStartDelay(200L + i * 90L).setDuration(280)
-                            .setInterpolator(Motion.SETTLE).start();
-                }
-            }
-            if (isCurrent) {
-                node.setScaleX(0.4f);
-                node.setScaleY(0.4f);
-                node.animate().scaleX(1f).scaleY(1f).setStartDelay(200L + current * 90L)
-                        .setDuration(380).setInterpolator(new android.view.animation.OvershootInterpolator(2f)).start();
+            // Filled segments draw themselves from left to right, one after another
+            if (done || isCurrent) {
+                segment.setPivotX(0f);
+                segment.setScaleX(0f);
+                segment.animate().scaleX(1f).setStartDelay(160L + i * 70L).setDuration(260)
+                        .setInterpolator(Motion.SETTLE).start();
             }
         }
     }
 
-    /** "Step 4 of 6 ·\u2002Agreed" style caption under the line. */
+    /** "Step 4 of 6 · Agreed" style caption under the rule. */
     public static String caption(CaseStatus status) {
-        if (status == CaseStatus.REFUSED) return "Stopped ·\u2002refused by owner";
-        if (status == CaseStatus.NO_REPLY) return "Stopped ·\u2002no reply after day 14";
-        if (status == CaseStatus.CLEARED) return "All 6 steps done ·\u2002cleared";
-        return "Step " + (status.getStep() + 1) + " of 6 ·\u2002" + status.getLabel();
-    }
-
-    /** Tints a ring view with a colour. */
-    public static void tint(View ring, int color) {
-        ring.setBackgroundTintList(ColorStateList.valueOf(color));
+        if (status == CaseStatus.REFUSED) return "Stopped · refused by the rights owner";
+        if (status == CaseStatus.NO_REPLY) return "Stopped · no reply after day 14";
+        if (status == CaseStatus.CLEARED) return "All 6 steps done · cleared";
+        return "Step " + (status.getStep() + 1) + " of 6 · " + status.getLabel();
     }
 }

@@ -13,7 +13,9 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -54,11 +56,15 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         bottomNav = findViewById(R.id.bottomNav);
-        // The root view already keeps content above the system bars, so the floating bar
-        // must not add the gesture-bar space a second time.
-        ViewCompat.setOnApplyWindowInsetsListener(bottomNav, (v, insets) -> {
-            v.setPadding(0, 0, 0, 0);
-            return insets;
+        // Edge to edge: the tabs start below the status bar, and the white bottom bar runs
+        // down behind the gesture bar so the bottom of the screen is one surface.
+        View fragmentContainer = findViewById(R.id.fragmentContainer);
+        View navBar = findViewById(R.id.navCapsule);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.mainRoot), (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            fragmentContainer.setPadding(0, bars.top, 0, 0);
+            navBar.setPadding(0, 0, 0, bars.bottom);
+            return WindowInsetsCompat.CONSUMED;
         });
         bottomNav.setOnItemSelectedListener(item -> {
             Fragment fragment;
@@ -112,10 +118,10 @@ public class MainActivity extends AppCompatActivity {
         bottomNav.setSelectedItemId(menuId);
     }
 
-    /** Hides the floating bar while a list scrolls down, shows it again on the way up. */
+    /** Hides the bottom bar while a list scrolls down, shows it again on the way up. */
     public void setNavVisible(boolean visible) {
         View capsule = findViewById(R.id.navCapsule);
-        float target = visible ? 0f : capsule.getHeight() + 40 * getResources().getDisplayMetrics().density;
+        float target = visible ? 0f : capsule.getHeight();
         if (capsule.getTranslationY() == target) return;
         capsule.animate().translationY(target).setDuration(visible ? 300 : 220).start();
     }

@@ -4,14 +4,16 @@
     <dimen name="gutter">20dp</dimen>
     <dimen name="space_xl">24dp</dimen>
 
-    <!-- Shapes -->
-    <dimen name="radius_card">22dp</dimen>
-    <dimen name="radius_control">14dp</dimen>
+    <!-- Shapes: labels are nearly square -->
+    <dimen name="radius_tag">2dp</dimen>
+    <dimen name="radius_control">4dp</dimen>
+    <dimen name="radius_sheet">8dp</dimen>
 
-    <!-- The postmark comes in three exact sizes -->
-    <dimen name="postmark_mark">26dp</dimen>
-    <dimen name="postmark_hero">96dp</dimen>
+    <!-- The age "price" comes in three exact sizes -->
+    <dimen name="price_row">30sp</dimen>
+    <dimen name="price_detail">56sp</dimen>
+    <dimen name="price_hero">68sp</dimen>
 
-    <dimen name="button_height">54dp</dimen>
+    <dimen name="button_height">52dp</dimen>
     <dimen name="list_bottom_space">120dp</dimen>
 </resources>

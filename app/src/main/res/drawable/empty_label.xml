@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Empty state: a blank shelf label, nothing printed on it yet -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="152dp" android:height="96dp"
+    android:viewportWidth="152" android:viewportHeight="96">
+    <path android:fillColor="#FFFFFF" android:strokeColor="#C4C6BD" android:strokeWidth="1"
+        android:pathData="M4.5,4.5h143v87h-143z" />
+    <path android:fillColor="#E2E3DC" android:pathData="M18,22h70v8h-70z" />
+    <path android:fillColor="#E2E3DC" android:pathData="M18,38h46v6h-46z" />
+    <path android:strokeColor="#C4C6BD" android:strokeWidth="1"
+        android:pathData="M18.5,62.5h30v14h-30z" />
+    <path android:fillColor="#C4C6BD" android:pathData="M108,22h8v40h-8zM120,22h14v8h-14zM122,32h10v30h-10z" />
+</vector>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="@color/stock_raised" android:state_enabled="false" />
-    <item android:color="@color/receipt_green_pressed" android:state_pressed="true" />
-    <item android:color="@color/receipt_green" />
+    <item android:color="@color/shelf_deep" android:state_enabled="false" />
+    <item android:color="@color/ink_pressed" android:state_pressed="true" />
+    <item android:color="@color/ink" />
 </selector>

@@ -2,23 +2,20 @@ package com.retractiq.app.ui.owners;
 
 import android.content.res.ColorStateList;
 import android.net.Uri;
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.text.style.RelativeSizeSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.retractiq.app.R;
+import com.retractiq.app.ui.common.Tags;
 import com.retractiq.app.model.RightsOwner;
-import com.retractiq.app.ui.common.Motion;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -59,18 +56,18 @@ public class OwnerAdapter extends RecyclerView.Adapter<OwnerAdapter.OwnerHolder>
         return owners.size();
     }
 
-    /** Green for owners who usually retract, amber for mixed, red for hard ones. */
+    /** Green ink for owners who usually retract, ochre for mixed, red for hard ones. */
     public static int rateColorRes(int rate) {
         if (rate >= 60) return R.color.status_cleared;
-        if (rate >= 30) return R.color.due_amber;
-        return R.color.status_new;
+        if (rate >= 30) return R.color.status_replied;
+        return R.color.status_refused;
     }
 
     /** Monogram picture from an online avatar service (Lab 4, Glide). */
     public static void loadMonogram(ImageView view, String name) {
-        String url = "https://ui-avatars.com/api/?size=96&bold=true&background=18221D&color=E9EFE9&name="
+        String url = "https://ui-avatars.com/api/?size=96&bold=true&background=E2E3DC&color=141513&name="
                 + Uri.encode(name == null ? "?" : name);
-        Glide.with(view).load(url).placeholder(R.drawable.bg_avatar).circleCrop().into(view);
+        Glide.with(view).load(url).placeholder(R.drawable.bg_monogram).into(view);
     }
 
     class OwnerHolder extends RecyclerView.ViewHolder {
@@ -86,21 +83,21 @@ public class OwnerAdapter extends RecyclerView.Adapter<OwnerAdapter.OwnerHolder>
             rate = itemView.findViewById(R.id.ownerRate);
             of = itemView.findViewById(R.id.ownerOf);
             ring = itemView.findViewById(R.id.ownerRateRing);
-            Motion.pressable(itemView);
         }
 
         void bind(RightsOwner owner) {
             int r = owner.getRetractionRate();
             name.setText(owner.getDisplayName());
-            sub.setText(owner.getCases() + " CASES ·\u2002~" + Math.round(owner.getAverageReplyDays()) + "D TO CLOSE");
+            sub.setText(owner.getCases() + " cases ·\u2002about " + Math.round(owner.getAverageReplyDays()) + " days to close");
 
-            // "58%" with a smaller percent sign
-            SpannableString text = new SpannableString(r + "%");
-            text.setSpan(new RelativeSizeSpan(0.7f), text.length() - 1, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            rate.setText(text);
+            // "58%" set like a shelf price, with a small raised percent sign
+            rate.setText(Tags.price(String.valueOf(r), "%"));
             of.setText(owner.getRetracted() + " of " + owner.getCases());
-            com.retractiq.app.ui.common.Postmark.ring(ring,
-                    ContextCompat.getColor(itemView.getContext(), rateColorRes(r)), 1.5f);
+
+            // The rate bar fills r parts out of 100
+            LinearLayout.LayoutParams bar = (LinearLayout.LayoutParams) ring.getLayoutParams();
+            bar.weight = Math.max(r, 1);
+            ring.setLayoutParams(bar);
 
             loadMonogram(monogram, owner.getDisplayName());
             itemView.setContentDescription(owner.getDisplayName() + ", " + r + " percent retracted, "

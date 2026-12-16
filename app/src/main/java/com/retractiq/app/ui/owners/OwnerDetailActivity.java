@@ -21,7 +21,7 @@ import com.retractiq.app.model.RightsOwner;
 import com.retractiq.app.ui.cases.CaseAdapter;
 import com.retractiq.app.ui.cases.CaseDetailActivity;
 import com.retractiq.app.ui.common.Motion;
-import com.retractiq.app.ui.common.Postmark;
+import com.retractiq.app.ui.common.Tags;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -77,7 +77,7 @@ public class OwnerDetailActivity extends AppCompatActivity {
             cases.setText("0");
             behaviour.setText("No data yet");
             sentence.setText("No closed cases have been shared for this owner yet. Close one of yours to add the first.");
-            Postmark.bind(postmark, ContextCompat.getColor(this, R.color.perforation), "RATE", "--", "NO DATA");
+            Tags.bindPrice(postmark, "Retracted", "--", "no data yet");
             return;
         }
 
@@ -89,7 +89,7 @@ public class OwnerDetailActivity extends AppCompatActivity {
             Motion.countUp(rate, r, "%");
             Motion.countUp(days, (int) avg, "d");
             Motion.countUp(cases, (int) owner.getCases(), "");
-            Motion.stamp(postmark, -8f);
+            Motion.dropTag(postmark);
             counted = true;
         } else {
             rate.setText(r + "%");
@@ -98,8 +98,9 @@ public class OwnerDetailActivity extends AppCompatActivity {
         }
         sentence.setText(owner.getRetracted() + " of " + owner.getCases()
                 + " reported cases ended in a retraction, after about " + avg + " days on average.");
-        Postmark.bind(postmark, ContextCompat.getColor(this, OwnerAdapter.rateColorRes(r)),
-                "RATE", r + "%", owner.getCases() + " CASES");
+        Tags.bindPrice(postmark, "Retracted", Tags.price(String.valueOf(r), "%"),
+                "of " + owner.getCases() + " cases");
+
     }
 
     /** The user's own cases against this owner: a filtered Firestore query. */

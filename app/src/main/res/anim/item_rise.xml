@@ -2,6 +2,6 @@
 <!-- One list row rising into place -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
     android:interpolator="@interpolator/settle">
-    <translate android:duration="460" android:fromYDelta="24dp" android:toYDelta="0" />
-    <alpha android:duration="360" android:fromAlpha="0" android:toAlpha="1" />
+    <translate android:duration="380" android:fromYDelta="12dp" android:toYDelta="0" />
+    <alpha android:duration="280" android:fromAlpha="0" android:toAlpha="1" />
 </set>

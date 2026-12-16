@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Bottom bar: card stock with one hairline along its top edge -->
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item><shape><solid android:color="@color/stock_ground" /></shape></item>
-    <item android:gravity="top" android:height="1dp"><shape><solid android:color="@color/hairline" /></shape></item>
-</layer-list>

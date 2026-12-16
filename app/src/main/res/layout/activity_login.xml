@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/stock_ground"
+    android:background="@color/shelf"
     android:fillViewport="true"
     android:fitsSystemWindows="true"
     tools:context=".ui.auth.LoginActivity">
@@ -34,7 +34,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="@string/login_title"
-                android:textAppearance="@style/TextAppearance.Receipt.Display" />
+                android:textAppearance="@style/TextAppearance.Shelf.Display" />
 
             <TextView
                 android:id="@+id/loginSub"
@@ -42,7 +42,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="@string/login_sub"
-                android:textAppearance="@style/TextAppearance.Receipt.Body" />
+                android:textAppearance="@style/TextAppearance.Shelf.Body" />
 
             <TextView
                 android:id="@+id/loginError"
@@ -52,11 +52,11 @@
                 android:background="@drawable/bg_banner_error"
                 android:drawablePadding="10dp"
                 android:padding="14dp"
-                android:textAppearance="@style/TextAppearance.Receipt.Meta"
+                android:textAppearance="@style/TextAppearance.Shelf.Meta"
                 android:textColor="@color/ink"
                 android:visibility="gone"
                 app:drawableStartCompat="@drawable/ic_info"
-                app:drawableTint="@color/error" />
+                app:drawableTint="@color/markdown" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layoutEmail"
@@ -107,12 +107,12 @@
                     android:layout_weight="1"
                     android:checked="true"
                     android:text="@string/remember_me"
-                    android:textAppearance="@style/TextAppearance.Receipt.Meta"
-                    app:buttonTint="@color/receipt_green" />
+                    android:textAppearance="@style/TextAppearance.Shelf.Meta"
+                    app:buttonTint="@color/ink" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnForgot"
-                    style="@style/Widget.Receipt.Button.Text"
+                    style="@style/Widget.Shelf.Button.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/forgot_password"
@@ -137,7 +137,7 @@
                     android:layout_gravity="center"
                     android:indeterminate="true"
                     android:visibility="gone"
-                    app:indicatorColor="@color/receipt_green"
+                    app:indicatorColor="@color/ink"
                     app:indicatorSize="22dp"
                     app:trackThickness="2.5dp" />
             </FrameLayout>
@@ -160,11 +160,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/no_account"
-                    android:textAppearance="@style/TextAppearance.Receipt.Meta" />
+                    android:textAppearance="@style/TextAppearance.Shelf.Meta" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnGoSignUp"
-                    style="@style/Widget.Receipt.Button.Text"
+                    style="@style/Widget.Shelf.Button.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/sign_up_link" />

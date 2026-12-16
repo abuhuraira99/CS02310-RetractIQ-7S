@@ -21,8 +21,8 @@ import com.retractiq.app.ui.main.MainActivity;
 /**
  * Splash screen (Lab 5).
  *
- * 1. The logo is stamped on with an XML animation loaded by AnimationUtils.
- * 2. The waves at the bottom drift slowly sideways (Lab 4 wave UI).
+ * 1. The yellow tag logo drops onto the shelf with an XML animation loaded by AnimationUtils.
+ * 2. The yellow sticker-roll wave rises from the bottom (Lab 4 wave UI).
  * 3. After 2.2 seconds a Handler checks Firebase Auth (Lab 11 auth-state check):
  *    signed in -> Home, first launch -> Welcome, otherwise -> Login.
  */
@@ -44,8 +44,8 @@ public class SplashActivity extends AppCompatActivity {
         TextView tagline = findViewById(R.id.splashTagline);
         ImageView wave = findViewById(R.id.splashWave);
 
-        Animation stamp = AnimationUtils.loadAnimation(this, R.anim.logo_stamp);
-        logo.startAnimation(stamp);
+        Animation drop = AnimationUtils.loadAnimation(this, R.anim.logo_drop);
+        logo.startAnimation(drop);
 
         Animation rise = AnimationUtils.loadAnimation(this, R.anim.fade_up);
         rise.setStartOffset(260);
@@ -55,7 +55,7 @@ public class SplashActivity extends AppCompatActivity {
         riseLater.setStartOffset(400);
         tagline.startAnimation(riseLater);
 
-        // The waves come up from below and settle
+        // The sticker-roll wave comes up from below and settles
         wave.setTranslationY(120f);
         wave.setAlpha(0f);
         wave.animate().translationY(0f).alpha(1f).setDuration(1100)

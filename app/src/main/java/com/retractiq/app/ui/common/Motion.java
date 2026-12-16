@@ -22,17 +22,17 @@ public final class Motion {
     private Motion() {
     }
 
-    /** Views rise 24dp and fade in one after another (a stagger of 60 ms). */
+    /** Views rise 12dp and fade in one after another (a stagger of 50 ms). */
     public static void riseIn(View... views) {
-        float rise = 24 * views[0].getResources().getDisplayMetrics().density;
+        float rise = 12 * views[0].getResources().getDisplayMetrics().density;
         for (int i = 0; i < views.length; i++) {
             View v = views[i];
             if (v == null) continue;
             v.setAlpha(0f);
             v.setTranslationY(rise);
             v.animate().alpha(1f).translationY(0f)
-                    .setStartDelay(80L + i * 60L)
-                    .setDuration(520)
+                    .setStartDelay(60L + i * 50L)
+                    .setDuration(420)
                     .setInterpolator(SETTLE)
                     .start();
         }
@@ -57,16 +57,22 @@ public final class Motion {
                                 .start()).start()).start();
     }
 
-    /** The postmark "lands": it drops from 140% to its size with a small turn. */
-    public static void stamp(View view, float restRotation) {
-        view.setScaleX(1.4f);
-        view.setScaleY(1.4f);
+    /**
+     * The signature move: a new status tag drops onto the stack from just above, a little
+     * turned, and settles square. Used when a case changes status and when a screen first
+     * shows its tag.
+     */
+    public static void dropTag(View view) {
+        float d = view.getResources().getDisplayMetrics().density;
+        view.setPivotX(0f);
+        view.setPivotY(0f);
+        view.setTranslationY(-16 * d);
+        view.setRotation(-6f);
         view.setAlpha(0f);
-        view.setRotation(restRotation - 14f);
-        view.animate().scaleX(1f).scaleY(1f).alpha(1f).rotation(restRotation)
-                .setStartDelay(220)
-                .setDuration(420)
-                .setInterpolator(new android.view.animation.OvershootInterpolator(1.6f))
+        view.animate().translationY(0f).rotation(0f).alpha(1f)
+                .setStartDelay(180)
+                .setDuration(440)
+                .setInterpolator(SETTLE)
                 .start();
     }
 
@@ -75,7 +81,7 @@ public final class Motion {
     public static void pressable(View view) {
         view.setOnTouchListener((v, event) -> {
             if (event.getAction() == MotionEvent.ACTION_DOWN) {
-                v.animate().scaleX(0.97f).scaleY(0.97f).setDuration(90).start();
+                v.animate().scaleX(0.985f).scaleY(0.985f).setDuration(90).start();
             } else if (event.getAction() == MotionEvent.ACTION_UP
                     || event.getAction() == MotionEvent.ACTION_CANCEL) {
                 v.animate().scaleX(1f).scaleY(1f).setDuration(220).setInterpolator(SETTLE).start();

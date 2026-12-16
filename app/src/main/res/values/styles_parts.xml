@@ -1,116 +1,119 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Parent of the dotted Receipt.* styles below -->
-    <style name="Receipt" />
+    <!-- Parent of the dotted Shelf.* styles below -->
+    <style name="Shelf" />
 
-    <style name="ShapeAppearance.Receipt.Circle" parent="">
+    <style name="ShapeAppearance.Shelf.Circle" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
     </style>
 
-    <!-- Tally strip cells on the Home tab -->
-    <style name="Receipt.TallyCell">
-        <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_weight">1</item>
-        <item name="android:orientation">vertical</item>
-        <item name="android:paddingStart">14dp</item>
-        <item name="android:paddingTop">14dp</item>
-        <item name="android:paddingBottom">14dp</item>
+    <style name="ShapeAppearance.Shelf.Tile" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_control</item>
     </style>
 
-    <style name="Receipt.TallyNumber">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:textAppearance">@style/TextAppearance.Receipt.MonoStrong</item>
-        <item name="android:textSize">21sp</item>
-        <item name="android:fontFeatureSettings">tnum</item>
-        <item name="android:text">0</item>
-    </style>
-
-    <style name="Receipt.TallyLabel">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">2dp</item>
-        <item name="android:textAppearance">@style/TextAppearance.Receipt.Meta</item>
-        <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@color/ink_faint</item>
-    </style>
-
-    <style name="Receipt.TallyDivider">
-        <item name="android:layout_width">1dp</item>
-        <item name="android:layout_height">match_parent</item>
-        <item name="android:background">@color/hairline</item>
-    </style>
-
-    <!-- Grouped settings rows on the Profile tab -->
-    <style name="Receipt.SettingsGroup">
+    <!-- A full-bleed white group of rows (settings, owner stats) -->
+    <style name="Shelf.Group">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">16dp</item>
-        <item name="android:layout_marginEnd">16dp</item>
-        <item name="android:background">@drawable/bg_field_card</item>
+        <item name="android:background">@drawable/bg_label</item>
         <item name="android:orientation">vertical</item>
     </style>
 
-    <style name="Receipt.SettingsRow">
+    <style name="Shelf.Row">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:minHeight">60dp</item>
+        <item name="android:minHeight">56dp</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:orientation">horizontal</item>
-        <item name="android:paddingStart">16dp</item>
-        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingStart">@dimen/gutter</item>
+        <item name="android:paddingEnd">@dimen/gutter</item>
         <item name="android:background">?attr/selectableItemBackground</item>
     </style>
 
-    <style name="Receipt.SettingsIcon">
+    <style name="Shelf.RowIcon">
         <item name="android:layout_width">22dp</item>
         <item name="android:layout_height">22dp</item>
         <item name="android:layout_marginEnd">16dp</item>
         <item name="android:importantForAccessibility">no</item>
-        <item name="tint">@color/ink_muted</item>
+        <item name="tint">@color/ink_2</item>
     </style>
 
-    <style name="Receipt.SettingsDivider">
+
+
+    <!-- Rule between rows; starts under the text, not at the screen edge -->
+    <style name="Shelf.Rule">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1dp</item>
-        <item name="android:layout_marginStart">54dp</item>
-        <item name="android:background">@color/hairline</item>
+        <item name="android:layout_marginStart">58dp</item>
+        <item name="android:background">@color/rule</item>
     </style>
 
-    <style name="Receipt.SectionHead">
+    <style name="Shelf.Rule.Full">
+        <item name="android:layout_marginStart">@dimen/gutter</item>
+    </style>
+
+    <!-- Section heads: more space above than below -->
+    <style name="Shelf.SectionHead">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:paddingStart">32dp</item>
-        <item name="android:paddingEnd">32dp</item>
-        <item name="android:paddingTop">26dp</item>
-        <item name="android:paddingBottom">8dp</item>
-        <item name="android:textAppearance">@style/TextAppearance.Receipt.Section</item>
+        <item name="android:paddingStart">@dimen/gutter</item>
+        <item name="android:paddingEnd">@dimen/gutter</item>
+        <item name="android:paddingTop">28dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Shelf.Section</item>
     </style>
 
-    <!-- Boarding-pass fields on the case detail stub -->
-    <style name="Receipt.StubField">
+    <!-- Fact columns on the case and owner headers: a small label over a mono value -->
+    <style name="Shelf.Fact">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
         <item name="android:orientation">vertical</item>
     </style>
 
-    <style name="Receipt.StubLabel">
+    <style name="Shelf.FactLabel">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:textAppearance">@style/TextAppearance.Receipt.Meta</item>
-        <item name="android:textSize">11sp</item>
-        <item name="android:textColor">@color/ink_faint</item>
+        <item name="android:textAppearance">@style/TextAppearance.Shelf.Meta</item>
+        <item name="android:textSize">12.5sp</item>
     </style>
 
-    <style name="Receipt.StubValue">
+    <style name="Shelf.FactValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAppearance">@style/TextAppearance.Shelf.BodyInk</item>
+        <item name="android:fontFamily">@font/archivo_semibold</item>
+        <item name="android:textSize">14.5sp</item>
+    </style>
+
+    <!-- A number set like a price in a fact column -->
+    <style name="Shelf.FactPrice">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">2dp</item>
-        <item name="android:maxLines">1</item>
-        <item name="android:textAppearance">@style/TextAppearance.Receipt.MonoStrong</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Shelf.Price</item>
+        <item name="android:textSize">@dimen/price_row</item>
+        <item name="android:text">0</item>
+    </style>
+
+    <!-- The one-line tally on Home: a tabular number followed by its word -->
+    <style name="Shelf.TallyNumber">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.Shelf.BodyInk</item>
+        <item name="android:fontFamily">@font/archivo_bold</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:text">0</item>
+    </style>
+
+    <style name="Shelf.TallyWord">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">2dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Shelf.Body</item>
     </style>
 </resources>

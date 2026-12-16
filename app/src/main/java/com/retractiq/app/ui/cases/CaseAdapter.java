@@ -1,22 +1,18 @@
 package com.retractiq.app.ui.cases;
 
-import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.retractiq.app.R;
 import com.retractiq.app.logic.FollowUpMath;
 import com.retractiq.app.model.CaseRecord;
 import com.retractiq.app.model.CaseStatus;
-import com.retractiq.app.ui.common.DateText;
-import com.retractiq.app.ui.common.Motion;
-import com.retractiq.app.ui.common.Postmark;
+import com.retractiq.app.ui.common.Tags;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -67,40 +63,37 @@ public class CaseAdapter extends RecyclerView.Adapter<CaseAdapter.CaseViewHolder
 
     class CaseViewHolder extends RecyclerView.ViewHolder {
 
-        private final View ring, dueRing;
-        private final TextView ringText, owner, meta, age, asin;
+        private final View tag;
+        private final TextView owner, meta, age, asin;
 
         CaseViewHolder(@NonNull View itemView) {
             super(itemView);
-            ring = itemView.findViewById(R.id.caseRing);
-            dueRing = itemView.findViewById(R.id.caseDueRing);
-            ringText = itemView.findViewById(R.id.caseRingText);
+            tag = itemView.findViewById(R.id.caseTag);
             owner = itemView.findViewById(R.id.caseOwner);
             meta = itemView.findViewById(R.id.caseMeta);
             age = itemView.findViewById(R.id.caseAge);
             asin = itemView.findViewById(R.id.caseAsin);
-            Motion.pressable(itemView);
         }
 
         void bind(CaseRecord record) {
             CaseStatus status = record.getStatusEnum();
-            int color = ContextCompat.getColor(itemView.getContext(), status.getColorRes());
             boolean due = FollowUpMath.isDue(record);
 
-            Postmark.ring(ring, color, 1.5f);
-            ringText.setTextColor(color);
-            ringText.setText(initialOf(status));
-            dueRing.setVisibility(due ? View.VISIBLE : View.INVISIBLE);
-
+            Tags.bindStack(tag, status);
             owner.setText(record.getOwnerName());
-            String store = record.getStoreName() == null ? "" : " ·\u2002" + record.getStoreName();
+            String store = record.getStoreName() == null || record.getStoreName().isEmpty()
+                    ? record.getType() : record.getStoreName();
             meta.setText(due
-                    ? "Day " + FollowUpMath.reachedDay(record.getDaysSinceRequest()) + " follow-up due" + store
-                    : status.getLabel() + store);
+                    ? "Day " + FollowUpMath.reachedDay(record.getDaysSinceRequest()) + " follow-up due"
+                    : store);
 
-            age.setText(DateText.age(record.getAgeDays()));
-            age.setTextColor(ContextCompat.getColor(itemView.getContext(),
-                    due ? R.color.due_amber : R.color.ink));
+            // The age is set like a shelf price; a due case gets the yellow markdown sticker
+            age.setText(Tags.agePrice(record.getAgeDays()));
+            if (due) {
+                age.setBackgroundResource(R.drawable.bg_due_sticker);
+            } else {
+                age.setBackground(null);
+            }
             List<String> asins = record.getAsinList();
             asin.setText(asins.isEmpty() ? "" : asins.get(0) + (asins.size() > 1 ? " +" + (asins.size() - 1) : ""));
 
@@ -112,20 +105,6 @@ public class CaseAdapter extends RecyclerView.Adapter<CaseAdapter.CaseViewHolder
                 onLongClick.onClick(record);
                 return true;
             });
-        }
-
-        /** One letter inside the ring: N, S, R, A, T, C, X or ? */
-        private String initialOf(CaseStatus status) {
-            switch (status) {
-                case NEW: return "N";
-                case REQUEST_SENT: return "S";
-                case REPLIED: return "R";
-                case AGREED: return "A";
-                case RETRACTION_SENT: return "T";
-                case CLEARED: return "✓";
-                case REFUSED: return "X";
-                default: return "?";
-            }
         }
     }
 }

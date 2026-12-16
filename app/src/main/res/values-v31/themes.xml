@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Android 12+ shows a system splash first; keep it on the same card stock with our mark -->
+    <!-- Android 12+ shows a system splash first; keep it on the shelf grey with our yellow mark -->
     <style name="Theme.RetractIQ.Splash" parent="Theme.RetractIQ">
-        <item name="android:windowBackground">@color/stock_ground</item>
-        <item name="android:windowSplashScreenBackground">@color/stock_ground</item>
+        <item name="android:windowBackground">@color/shelf</item>
+        <item name="android:windowSplashScreenBackground">@color/shelf</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">@color/stock_ground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/signal</item>
     </style>
 </resources>

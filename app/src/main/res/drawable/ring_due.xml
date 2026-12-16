@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- A follow-up that is due gets ringed again in amber, like a circled entry -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <stroke android:width="1.5dp" android:color="@color/due_amber" android:dashWidth="3dp" android:dashGap="2.5dp" />
-</shape>

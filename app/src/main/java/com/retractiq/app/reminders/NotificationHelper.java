@@ -52,7 +52,7 @@ public final class NotificationHelper {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notification)
-                .setColor(ContextCompat.getColor(context, R.color.teal_500))
+                .setColor(ContextCompat.getColor(context, R.color.ink))
                 .setContentTitle("Day " + day + " follow-up: " + ownerName)
                 .setContentText("No retraction yet. Tap to send a polite follow-up.")
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)

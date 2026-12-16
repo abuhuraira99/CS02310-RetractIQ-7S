@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Empty state: an unstamped receipt waiting for its first postmark -->
+<!-- Empty state: a blank shelf label, a plain sentence and the one action that fills it -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -8,27 +8,20 @@
     android:paddingStart="36dp"
     android:paddingEnd="36dp">
 
-    <FrameLayout
-        android:layout_width="150dp"
-        android:layout_height="108dp"
-        android:background="@drawable/bg_empty_receipt"
-        android:layerType="software">
-
-        <View
-            android:id="@+id/emptyRing"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:layout_gravity="center"
-            android:background="@drawable/postmark_empty" />
-    </FrameLayout>
+    <ImageView
+        android:id="@+id/emptyRing"
+        android:layout_width="152dp"
+        android:layout_height="96dp"
+        android:contentDescription="@null"
+        android:src="@drawable/empty_label" />
 
     <TextView
         android:id="@+id/emptyTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="22dp"
+        android:layout_marginTop="24dp"
         android:gravity="center"
-        android:textAppearance="@style/TextAppearance.Receipt.Title" />
+        android:textAppearance="@style/TextAppearance.Shelf.Title" />
 
     <TextView
         android:id="@+id/emptyBody"
@@ -36,11 +29,11 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:gravity="center"
-        android:textAppearance="@style/TextAppearance.Receipt.Body" />
+        android:textAppearance="@style/TextAppearance.Shelf.Body" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/emptyButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="22dp" />
+        android:layout_marginTop="24dp" />
 </LinearLayout>

@@ -16,7 +16,7 @@ import com.retractiq.app.model.EmailTemplate;
 
 import java.util.List;
 
-/** List of the four email templates; the chosen one gets a receipt-green outline. */
+/** List of the four email templates; the chosen one gets an ink outline. */
 public class TemplateAdapter extends RecyclerView.Adapter<TemplateAdapter.Holder> {
 
     public interface OnPick {
@@ -50,11 +50,11 @@ public class TemplateAdapter extends RecyclerView.Adapter<TemplateAdapter.Holder
 
         boolean isSelected = position == selected;
         float d = holder.itemView.getResources().getDisplayMetrics().density;
-        holder.card.setStrokeWidth((int) ((isSelected ? 1.5f : 1f) * d));
+        holder.card.setStrokeWidth((int) ((isSelected ? 2f : 1f) * d));
         int from = holder.card.getStrokeColor();
         int to = ContextCompat.getColor(holder.itemView.getContext(),
-                isSelected ? R.color.receipt_green : R.color.hairline);
-        // The outline colour fades from hairline to green (160 ms) instead of snapping
+                isSelected ? R.color.ink : R.color.rule_strong);
+        // The outline colour fades from the light rule to ink (160 ms) instead of snapping
         ValueAnimator fade = ValueAnimator.ofArgb(from, to);
         fade.setDuration(160);
         fade.addUpdateListener(a -> holder.card.setStrokeColor((int) a.getAnimatedValue()));

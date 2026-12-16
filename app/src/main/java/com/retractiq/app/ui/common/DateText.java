@@ -11,9 +11,14 @@ public final class DateText {
     private DateText() {
     }
 
-    /** "14 DEC" for postmarks and compact labels. */
+    /** "14 DEC" for compact labels and the timeline. */
     public static String dayMonth(long millis) {
         return new SimpleDateFormat("dd MMM", Locale.US).format(new Date(millis)).toUpperCase(Locale.US);
+    }
+
+    /** "11 Dec" */
+    public static String shortDate(long millis) {
+        return new SimpleDateFormat("d MMM", Locale.US).format(new Date(millis));
     }
 
     /** "14 Dec 2026" */

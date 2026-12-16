@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Wave background (Lab 4 "wave UI"): the wavy die-cut edge of a roll of shelf stickers.
+    A shelf-grey band with a wavy top and two thin wave rules above it, drawn as vector paths.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp" android:height="140dp"
+    android:viewportWidth="360" android:viewportHeight="140">
+    <path android:strokeColor="#C4C6BD" android:strokeWidth="1"
+        android:pathData="M0,26C30,10 60,10 90,26S150,42 180,26S240,10 270,26S330,42 360,26" />
+    <path android:strokeColor="#C4C6BD" android:strokeWidth="1"
+        android:pathData="M0,40C30,24 60,24 90,40S150,56 180,40S240,24 270,40S330,56 360,40" />
+    <path android:fillColor="#E2E3DC"
+        android:pathData="M0,60C30,44 60,44 90,60S150,76 180,60S240,44 270,60S330,76 360,60V140H0Z" />
+</vector>

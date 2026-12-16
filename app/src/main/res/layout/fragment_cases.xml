@@ -16,7 +16,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="@dimen/gutter"
-            android:paddingTop="14dp"
+            android:paddingTop="16dp"
             android:paddingEnd="10dp">
 
             <TextView
@@ -24,7 +24,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/cases_title"
-                android:textAppearance="@style/TextAppearance.Receipt.Display" />
+                android:textAppearance="@style/TextAppearance.Shelf.Display" />
 
             <ImageButton
                 android:id="@+id/btnSort"
@@ -41,17 +41,17 @@
             layout="@layout/view_search"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="@dimen/gutter"
             android:layout_marginTop="12dp"
-            android:layout_marginEnd="16dp" />
+            android:layout_marginEnd="@dimen/gutter" />
 
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:clipToPadding="false"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
+            android:paddingStart="@dimen/gutter"
+            android:paddingEnd="@dimen/gutter"
             android:scrollbars="none">
 
             <com.google.android.material.chip.ChipGroup
@@ -78,12 +78,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingStart="@dimen/gutter"
-            android:paddingTop="4dp"
+            android:paddingTop="6dp"
             android:paddingEnd="@dimen/gutter"
-            android:paddingBottom="6dp"
-            android:textAppearance="@style/TextAppearance.Receipt.Mono"
-            android:textColor="@color/ink_faint"
-            android:textSize="12sp" />
+            android:paddingBottom="8dp"
+            android:textAppearance="@style/TextAppearance.Shelf.Meta" />
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -115,12 +113,16 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_marginEnd="20dp"
-        android:layout_marginBottom="98dp"
+        android:layout_marginBottom="104dp"
         android:text="@string/new_case"
-        android:textAppearance="@style/TextAppearance.Receipt.Button"
-        android:textColor="@color/on_receipt_green"
-        app:backgroundTint="@color/receipt_green"
+        android:textAppearance="@style/TextAppearance.Shelf.Button"
+        android:textColor="@color/label"
+        app:backgroundTint="@color/ink"
         app:icon="@drawable/ic_add"
-        app:iconTint="@color/on_receipt_green"
-        app:shapeAppearanceOverlay="@style/ShapeAppearance.Receipt.Circle" />
+        app:iconTint="@color/label"
+        app:elevation="0dp"
+        app:pressedTranslationZ="0dp"
+        app:hoveredFocusedTranslationZ="0dp"
+        android:stateListAnimator="@null"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Shelf.Tile" />
 </FrameLayout>

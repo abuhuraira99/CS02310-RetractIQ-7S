@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/stock_ground"
+    android:background="@color/shelf"
     android:fillViewport="true"
     android:fitsSystemWindows="true"
     tools:context=".ui.auth.SignUpActivity">
@@ -49,7 +49,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/signup_title"
-                android:textAppearance="@style/TextAppearance.Receipt.Display" />
+                android:textAppearance="@style/TextAppearance.Shelf.Display" />
 
             <TextView
                 android:id="@+id/signUpSub"
@@ -57,7 +57,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="@string/signup_sub"
-                android:textAppearance="@style/TextAppearance.Receipt.Body" />
+                android:textAppearance="@style/TextAppearance.Shelf.Body" />
 
             <TextView
                 android:id="@+id/signUpError"
@@ -67,11 +67,11 @@
                 android:background="@drawable/bg_banner_error"
                 android:drawablePadding="10dp"
                 android:padding="14dp"
-                android:textAppearance="@style/TextAppearance.Receipt.Meta"
+                android:textAppearance="@style/TextAppearance.Shelf.Meta"
                 android:textColor="@color/ink"
                 android:visibility="gone"
                 app:drawableStartCompat="@drawable/ic_info"
-                app:drawableTint="@color/error" />
+                app:drawableTint="@color/markdown" />
 
             <com.google.android.material.button.MaterialButtonToggleGroup
                 android:id="@+id/toggleRole"
@@ -84,7 +84,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRoleReseller"
-                    style="@style/Widget.Receipt.Button.Outline"
+                    style="@style/Widget.Shelf.Button.Segment"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_weight="1"
@@ -96,7 +96,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRoleAgency"
-                    style="@style/Widget.Receipt.Button.Outline"
+                    style="@style/Widget.Shelf.Button.Segment"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_weight="1"
@@ -211,8 +211,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="@string/terms_note"
-                android:textAppearance="@style/TextAppearance.Receipt.Meta"
-                android:textColor="@color/ink_faint" />
+                android:textAppearance="@style/TextAppearance.Shelf.Meta"
+                android:textColor="@color/ink_3" />
 
             <FrameLayout
                 android:layout_width="match_parent"
@@ -232,7 +232,7 @@
                     android:layout_gravity="center"
                     android:indeterminate="true"
                     android:visibility="gone"
-                    app:indicatorColor="@color/receipt_green"
+                    app:indicatorColor="@color/ink"
                     app:indicatorSize="22dp"
                     app:trackThickness="2.5dp" />
             </FrameLayout>

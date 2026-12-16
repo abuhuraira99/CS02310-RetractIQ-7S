@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/stock_ground"
+    android:background="@color/shelf"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
     tools:context=".ui.profile.EditProfileActivity">
@@ -29,14 +29,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/edit_profile"
-                android:textAppearance="@style/TextAppearance.Receipt.Display" />
+                android:textAppearance="@style/TextAppearance.Shelf.Display" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="Your name and store appear in your email signature."
-                android:textAppearance="@style/TextAppearance.Receipt.Body" />
+                android:textAppearance="@style/TextAppearance.Shelf.Body" />
 
             <com.google.android.material.button.MaterialButtonToggleGroup
                 android:id="@+id/editRole"
@@ -48,7 +48,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/editRoleReseller"
-                    style="@style/Widget.Receipt.Button.Outline"
+                    style="@style/Widget.Shelf.Button.Segment"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_weight="1"
@@ -60,7 +60,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/editRoleAgency"
-                    style="@style/Widget.Receipt.Button.Outline"
+                    style="@style/Widget.Shelf.Button.Segment"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_weight="1"
@@ -106,10 +106,10 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_nav_top"
-        android:paddingStart="16dp"
+        android:background="@drawable/bg_rule_top"
+        android:paddingStart="@dimen/gutter"
         android:paddingTop="12dp"
-        android:paddingEnd="16dp"
+        android:paddingEnd="@dimen/gutter"
         android:paddingBottom="16dp">
 
         <com.google.android.material.button.MaterialButton

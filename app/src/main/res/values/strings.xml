@@ -9,7 +9,7 @@
     <string name="tab_profile">Profile</string>
 
     <!-- Welcome -->
-    <string name="welcome_title">Every complaint,\nsigned for.</string>
+    <string name="welcome_title">Every complaint, chased until it is taken back.</string>
     <string name="welcome_body">Log an IP complaint, send the retraction request from your own Gmail, and get nudged on day 3, 7 and 14 until the rights owner takes it back.</string>
     <string name="create_account">Create account</string>
     <string name="have_account">I already have an account</string>
@@ -38,11 +38,12 @@
 
     <!-- Home -->
     <string name="recent_cases">Recent cases</string>
-    <string name="see_all">See all</string>
-    <string name="tally_open">Open</string>
-    <string name="tally_due">Due</string>
-    <string name="tally_oldest">Oldest</string>
-    <string name="tally_rate">Rate</string>
+    <string name="see_all">All cases</string>
+    <string name="tally_open">"open, "</string>
+    <string name="tally_due">"due, "</string>
+    <string name="tally_oldest">"oldest "</string>
+    <string name="tally_comma">", "</string>
+    <string name="tally_rate">of closed cases retracted</string>
 
     <!-- Cases -->
     <string name="cases_title">Cases</string>
@@ -84,7 +85,7 @@
     <string name="edit_case">Edit case</string>
     <string name="delete_case">Delete case</string>
     <string name="write_email">Write email</string>
-    <string name="move_case">Move the case</string>
+    <string name="move_case">Update the status</string>
     <string name="timeline">Timeline</string>
     <string name="delete_title">Delete this case?</string>
     <string name="delete_body">The case, its timeline and its reminders will be removed. This cannot be undone.</string>

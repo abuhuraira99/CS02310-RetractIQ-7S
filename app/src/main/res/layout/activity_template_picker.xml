@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/stock_ground"
+    android:background="@color/shelf"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
     tools:context=".ui.cases.TemplatePickerActivity">
@@ -31,7 +31,7 @@
                 android:paddingStart="@dimen/gutter"
                 android:paddingEnd="@dimen/gutter"
                 android:text="@string/templates_title"
-                android:textAppearance="@style/TextAppearance.Receipt.Display" />
+                android:textAppearance="@style/TextAppearance.Shelf.Display" />
 
             <TextView
                 android:id="@+id/pickerTo"
@@ -41,7 +41,7 @@
                 android:layout_marginBottom="14dp"
                 android:paddingStart="@dimen/gutter"
                 android:paddingEnd="@dimen/gutter"
-                android:textAppearance="@style/TextAppearance.Receipt.Mono" />
+                android:textAppearance="@style/TextAppearance.Shelf.Mono" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerTemplates"
@@ -51,35 +51,35 @@
                 android:overScrollMode="never" />
 
             <TextView
-                style="@style/Receipt.SectionHead"
+                style="@style/Shelf.SectionHead"
                 android:paddingStart="@dimen/gutter"
                 android:text="Preview" />
 
-            <!-- The filled email, like a letter on the receipt -->
+            <!-- The filled email on a white label; the case details it pulled in are highlighted -->
             <LinearLayout
                 android:id="@+id/previewCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginEnd="16dp"
-                android:background="@drawable/bg_field_card"
+                android:background="@color/label"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:paddingStart="@dimen/gutter"
+                android:paddingTop="18dp"
+                android:paddingEnd="@dimen/gutter"
+                android:paddingBottom="18dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Subject"
-                    android:textAppearance="@style/TextAppearance.Receipt.Meta"
-                    android:textColor="@color/ink_faint"
-                    android:textSize="12sp" />
+                    android:textAppearance="@style/TextAppearance.Shelf.Meta"
+                    android:textSize="12.5sp" />
 
                 <TextView
                     android:id="@+id/previewSubject"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:textAppearance="@style/TextAppearance.Receipt.TitleSmall"
+                    android:textAppearance="@style/TextAppearance.Shelf.TitleSmall"
                     android:textSize="15sp" />
 
                 <View
@@ -87,14 +87,14 @@
                     android:layout_height="1dp"
                     android:layout_marginTop="14dp"
                     android:layout_marginBottom="14dp"
-                    android:background="@color/hairline" />
+                    android:background="@color/rule" />
 
                 <TextView
                     android:id="@+id/previewBody"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:lineSpacingExtra="4sp"
-                    android:textAppearance="@style/TextAppearance.Receipt.BodyInk"
+                    android:textAppearance="@style/TextAppearance.Shelf.BodyInk"
                     android:textIsSelectable="true"
                     android:textSize="14.5sp" />
             </LinearLayout>
@@ -104,10 +104,10 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_nav_top"
-        android:paddingStart="16dp"
+        android:background="@drawable/bg_rule_top"
+        android:paddingStart="@dimen/gutter"
         android:paddingTop="12dp"
-        android:paddingEnd="16dp"
+        android:paddingEnd="@dimen/gutter"
         android:paddingBottom="16dp">
 
         <com.google.android.material.button.MaterialButton

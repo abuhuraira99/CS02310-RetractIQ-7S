@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Owners tab: the shared rights-owner directory, live from Firestore (Lab 10) -->
+<!-- Owners tab: the shared, anonymous directory of how rights owners behave -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -12,7 +12,7 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="@dimen/gutter"
-        android:paddingTop="14dp"
+        android:paddingTop="16dp"
         android:paddingEnd="@dimen/gutter">
 
         <TextView
@@ -20,32 +20,27 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/owners_title"
-            android:textAppearance="@style/TextAppearance.Receipt.Display" />
+            android:textAppearance="@style/TextAppearance.Shelf.Display" />
 
+        <!-- Live: the directory updates as other users close cases -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_pill"
             android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="10dp"
-            android:paddingTop="5dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="5dp">
+            android:orientation="horizontal">
 
             <View
                 android:id="@+id/liveDot"
-                android:layout_width="8dp"
-                android:layout_height="8dp"
+                android:layout_width="7dp"
+                android:layout_height="7dp"
                 android:background="@drawable/dot_live" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="7dp"
-                android:text="LIVE"
-                android:textAppearance="@style/TextAppearance.Receipt.MonoStrong"
-                android:textSize="11sp" />
+                android:layout_marginStart="6dp"
+                android:text="Live"
+                android:textAppearance="@style/TextAppearance.Shelf.Label" />
         </LinearLayout>
     </LinearLayout>
 
@@ -56,49 +51,48 @@
         android:paddingStart="@dimen/gutter"
         android:paddingEnd="@dimen/gutter"
         android:text="@string/owners_note"
-        android:textAppearance="@style/TextAppearance.Receipt.Meta" />
+        android:textAppearance="@style/TextAppearance.Shelf.Meta" />
 
-    <LinearLayout
+    <!-- Directory tally on one line -->
+    <!-- A flow row (ChipGroup is a wrapping FlowLayout): each number stays with its word -->
+    <com.google.android.material.chip.ChipGroup
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="16dp"
-        android:background="@drawable/bg_tally"
-        android:orientation="horizontal">
-
-        <LinearLayout style="@style/Receipt.TallyCell">
-            <TextView android:id="@+id/dirOwners" style="@style/Receipt.TallyNumber" />
-            <TextView style="@style/Receipt.TallyLabel" android:text="Owners" />
+        android:layout_marginTop="12dp"
+        android:paddingStart="@dimen/gutter"
+        android:paddingEnd="@dimen/gutter"
+        app:chipSpacingHorizontal="14dp"
+        app:chipSpacingVertical="2dp">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+            <TextView android:id="@+id/dirOwners" style="@style/Shelf.TallyNumber" />
+            <TextView style="@style/Shelf.TallyWord" android:text="owners" />
         </LinearLayout>
-        <View style="@style/Receipt.TallyDivider" />
-        <LinearLayout style="@style/Receipt.TallyCell">
-            <TextView android:id="@+id/dirCases" style="@style/Receipt.TallyNumber" />
-            <TextView style="@style/Receipt.TallyLabel" android:text="Closed cases" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+            <TextView android:id="@+id/dirCases" style="@style/Shelf.TallyNumber" />
+            <TextView style="@style/Shelf.TallyWord" android:text="closed cases" />
         </LinearLayout>
-        <View style="@style/Receipt.TallyDivider" />
-        <LinearLayout style="@style/Receipt.TallyCell">
-            <TextView android:id="@+id/dirRate" style="@style/Receipt.TallyNumber" />
-            <TextView style="@style/Receipt.TallyLabel" android:text="Avg rate" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+            <TextView android:id="@+id/dirRate" style="@style/Shelf.TallyNumber" />
+            <TextView style="@style/Shelf.TallyWord" android:text="retracted" />
         </LinearLayout>
-    </LinearLayout>
+    </com.google.android.material.chip.ChipGroup>
 
     <include
         android:id="@+id/ownersSearch"
         layout="@layout/view_search"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:layout_marginStart="16dp"
+        android:layout_marginStart="@dimen/gutter"
         android:layout_marginTop="14dp"
-        android:layout_marginEnd="16dp" />
+        android:layout_marginEnd="@dimen/gutter" />
 
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/ownerSort"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:paddingStart="@dimen/gutter"
+        android:paddingEnd="@dimen/gutter"
         app:checkedChip="@id/sortReports"
         app:chipSpacingHorizontal="8dp"
         app:selectionRequired="true"
@@ -113,6 +107,7 @@
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_marginTop="6dp"
         android:layout_weight="1">
 
         <androidx.recyclerview.widget.RecyclerView
@@ -121,7 +116,6 @@
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:layoutAnimation="@anim/layout_rise"
-            android:paddingTop="4dp"
             android:paddingBottom="@dimen/list_bottom_space" />
 
         <include

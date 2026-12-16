@@ -173,14 +173,14 @@ public class CaseFormActivity extends AppCompatActivity {
         int colorRes;
         if (owner == null || owner.getCases() == 0) {
             ownerHintText.setText("New to the directory. Your outcome will be the first.");
-            colorRes = R.color.ink_faint;
+            colorRes = R.color.ink_3;
         } else {
             int rate = owner.getRetractionRate();
             ownerHintText.setText(owner.getCases() + " cases ·\u2002" + rate + "% retracted ·\u2002~"
                     + Math.round(owner.getAverageReplyDays()) + " days");
-            colorRes = rate >= 60 ? R.color.status_cleared : rate >= 30 ? R.color.due_amber : R.color.status_new;
+            colorRes = rate >= 60 ? R.color.status_cleared : rate >= 30 ? R.color.status_replied : R.color.status_refused;
         }
-        com.retractiq.app.ui.common.Postmark.ring(ownerHintRing, ContextCompat.getColor(this, colorRes), 2f);
+        com.retractiq.app.ui.common.Tags.marker(ownerHintRing, ContextCompat.getColor(this, colorRes), true);
         if (ownerHint.getVisibility() != View.VISIBLE) {
             ownerHint.setVisibility(View.VISIBLE);
             ownerHint.setAlpha(0f);

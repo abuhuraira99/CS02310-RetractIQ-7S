@@ -41,7 +41,9 @@ import com.retractiq.app.model.TimelineEvent;
 import com.retractiq.app.reminders.FollowUpScheduler;
 import com.retractiq.app.ui.common.DateText;
 import com.retractiq.app.ui.common.Motion;
-import com.retractiq.app.ui.common.Postmark;
+import com.retractiq.app.ui.common.Tags;
+import com.retractiq.app.logic.FollowUpMath;
+import com.google.android.material.button.MaterialButton;
 import com.retractiq.app.ui.common.Stepper;
 import com.retractiq.app.ui.owners.OwnerDetailActivity;
 
@@ -178,21 +180,36 @@ public class CaseDetailActivity extends AppCompatActivity {
         }
 
         CaseStatus status = record.getStatusEnum();
-        ((MaterialToolbar) findViewById(R.id.toolbar)).setTitle("Case file");
+        ((MaterialToolbar) findViewById(R.id.toolbar)).setTitle("Case");
         owner.setText(record.getOwnerName());
-        meta.setText(record.getType() + " ·\u2002" + record.getStoreName() + " ·\u2002opened "
-                + (record.getAgeDays() == 0 ? "today" : record.getAgeDays() + (record.getAgeDays() == 1 ? " day ago" : " days ago")));
-        statusText.setText("Status ·\u2002" + status.getLabel());
+        meta.setText(record.getType() + " ·\u2002" + record.getStoreName());
+        long changed = record.getUpdatedAt() > 0 ? record.getUpdatedAt() : record.getCreatedAt();
+        statusText.setText("updated " + DateText.shortDate(changed));
         complaintId.setText("CMP " + record.getComplaintId());
-        Postmark.bindCase(postmark, record);
-        if (firstShow) Motion.stamp(postmark, -8f);
+        Tags.bindStack(postmark, status);
+        Tags.bindPrice(findViewById(R.id.detailPrice), "", Tags.agePrice(record.getAgeDays()), "");
+        // The signature move: the new status tag drops onto the stack
+        if (firstShow) Motion.dropTag(postmark.findViewById(R.id.tagFront));
         firstShow = false;
 
-        ((TextView) findViewById(R.id.stubFiled)).setText(DateText.dayMonth(record.getCreatedAt()));
-        ((TextView) findViewById(R.id.stubAge)).setText(DateText.age(record.getAgeDays()));
-        ((TextView) findViewById(R.id.stubAsins)).setText(String.valueOf(record.getAsinList().size()));
-        ((TextView) findViewById(R.id.stubType)).setText(record.getType() == null ? "-"
-                : record.getType().substring(0, Math.min(4, record.getType().length())).toUpperCase());
+        // The main action is label yellow only while a follow-up is due
+        MaterialButton write = findViewById(R.id.btnWriteEmail);
+        boolean due = FollowUpMath.isDue(record);
+        write.setText(due ? "Send day " + FollowUpMath.reachedDay(record.getDaysSinceRequest())
+                + " follow-up" : getString(R.string.write_email));
+        write.setBackgroundTintList(androidx.core.content.ContextCompat.getColorStateList(this,
+                due ? R.color.btn_signal_bg : R.color.btn_primary_bg));
+        int writeText = getColor(due ? R.color.ink : R.color.label);
+        write.setTextColor(writeText);
+        write.setIconTint(android.content.res.ColorStateList.valueOf(writeText));
+
+        // Facts the header does not already show: dates of the two key events and what comes next
+        ((TextView) findViewById(R.id.stubFiled)).setText(DateText.shortDate(record.getCreatedAt()));
+        ((TextView) findViewById(R.id.stubAge)).setText(record.getRequestSentAt() > 0
+                ? DateText.shortDate(record.getRequestSentAt()) : "Not yet");
+        ((TextView) findViewById(R.id.stubAsins)).setText(nextFollowUp(record));
+        ((TextView) findViewById(R.id.stubType)).setText(record.getAsinList().size() == 1
+                ? "1 ASIN" : record.getAsinList().size() + " ASINs");
 
         Stepper.build(stepRow, status);
         stepCaption.setText(Stepper.caption(status));
@@ -203,9 +220,9 @@ public class CaseDetailActivity extends AppCompatActivity {
             chip.setText(asin);
             chip.setCheckable(false);
             chip.setClickable(false);
-            chip.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this, R.font.overpass_mono_regular));
-            chip.setChipBackgroundColorResource(R.color.stock_raised);
-            chip.setChipStrokeColorResource(R.color.hairline);
+            chip.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this, R.font.redhat_mono_regular));
+            chip.setChipBackgroundColorResource(R.color.label_field);
+            chip.setChipStrokeColorResource(R.color.rule_strong);
             chip.setTextColor(getColor(R.color.ink));
             asinChips.addView(chip);
         }
@@ -219,6 +236,15 @@ public class CaseDetailActivity extends AppCompatActivity {
         loadOwnerStats();
     }
 
+    /** "Due now", "In 2 days", "None left" or a dash when no follow-up applies. */
+    private static String nextFollowUp(CaseRecord record) {
+        if (record.getStatusEnum() != CaseStatus.REQUEST_SENT) return "-";
+        if (FollowUpMath.isDue(record)) return "Due now";
+        int next = FollowUpMath.daysToNext(record.getDaysSinceRequest());
+        if (next < 0) return "None left";
+        return next == 1 ? "Tomorrow" : "In " + next + " days";
+    }
+
     /** One chip per allowed next status (from StatusRules). */
     private void buildActions(CaseStatus status) {
         actionChips.removeAllViews();
@@ -228,13 +254,16 @@ public class CaseDetailActivity extends AppCompatActivity {
             Chip chip = new Chip(this);
             chip.setText(StatusRules.actionLabel(to));
             chip.setCheckable(false);
-            chip.setChipBackgroundColorResource(R.color.stock_card);
-            chip.setChipStrokeColorResource(R.color.perforation);
+            chip.setChipBackgroundColorResource(R.color.label);
+            chip.setChipStrokeColorResource(R.color.rule_strong);
             chip.setTextColor(getColor(R.color.ink));
+            chip.setChipMinHeight(44 * getResources().getDisplayMetrics().density);
+            // A small square in the status ink the case will move to
             chip.setChipIconVisible(true);
-            chip.setChipIconResource(R.drawable.ring_mark);
+            chip.setChipIconResource(R.drawable.mark_square);
             chip.setChipIconTint(android.content.res.ColorStateList.valueOf(getColor(to.getColorRes())));
-            chip.setChipIconSize(12 * getResources().getDisplayMetrics().density);
+            chip.setChipIconSize(10 * getResources().getDisplayMetrics().density);
+            chip.setIconStartPadding(6 * getResources().getDisplayMetrics().density);
             chip.setOnClickListener(v -> confirmMove(to));
             actionChips.addView(chip);
         }
@@ -258,7 +287,7 @@ public class CaseDetailActivity extends AppCompatActivity {
             Toast.makeText(this, "That move is not allowed", Toast.LENGTH_SHORT).show();
             return;
         }
-        // Show the new status straight away; the postmark lands again (the signature move)
+        // Show the new status straight away; the new tag drops onto the stack (the signature move)
         record.setUpdatedAt(System.currentTimeMillis());
         firstShow = true;
         render();
@@ -270,17 +299,17 @@ public class CaseDetailActivity extends AppCompatActivity {
     private void loadOwnerStats() {
         ImageView avatar = findViewById(R.id.ownerAvatar);
         // Lab 4: online image with Glide (a monogram for the owner)
-        String url = "https://ui-avatars.com/api/?size=96&bold=true&background=18221D&color=E9EFE9&name="
+        String url = "https://ui-avatars.com/api/?size=96&bold=true&background=E2E3DC&color=141513&name="
                 + Uri.encode(record.getOwnerName());
-        Glide.with(this).load(url).placeholder(R.drawable.bg_avatar).circleCrop().into(avatar);
+        Glide.with(this).load(url).placeholder(R.drawable.bg_monogram).into(avatar);
 
         new OwnerDirectory().get(record.getOwnerName()).addOnSuccessListener(doc -> {
             RightsOwner o = doc.exists() ? OwnerDirectory.fromSnapshot(doc) : null;
             if (o == null || o.getCases() == 0) {
                 ownerStats.setText("No shared history yet");
             } else {
-                ownerStats.setText(o.getCases() + " CASES ·\u2002" + o.getRetractionRate() + "% RETRACTED ·\u2002~"
-                        + Math.round(o.getAverageReplyDays()) + "D");
+                ownerStats.setText(o.getCases() + " cases ·\u2002" + o.getRetractionRate() + "% retracted ·\u2002about "
+                        + Math.round(o.getAverageReplyDays()) + " days");
             }
         });
     }
@@ -319,7 +348,7 @@ public class CaseDetailActivity extends AppCompatActivity {
 
     /** DELETE, only after the user confirms in an AlertDialog. */
     private void confirmDelete() {
-        new MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_Receipt_Dialog_Destructive)
+        new MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_Shelf_Dialog_Destructive)
                 .setTitle(R.string.delete_title)
                 .setMessage(R.string.delete_body)
                 .setNegativeButton(R.string.cancel, null)

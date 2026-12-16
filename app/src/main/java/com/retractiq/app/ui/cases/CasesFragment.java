@@ -143,7 +143,7 @@ public class CasesFragment extends Fragment {
 
         String sortLabel = prefs.getSort().equals(SessionPrefs.SORT_OLDEST) ? "oldest first"
                 : prefs.getSort().equals(SessionPrefs.SORT_OWNER) ? "owner A-Z" : "newest first";
-        countText.setText(shown.size() + (shown.size() == 1 ? " CASE" : " CASES") + " ·\u2002" + sortLabel.toUpperCase(Locale.ROOT));
+        countText.setText(shown.size() + (shown.size() == 1 ? " case" : " cases") + " ·\u2002" + sortLabel.toLowerCase(Locale.ROOT));
         showEmpty(shown.isEmpty(), allCases.isEmpty());
 
         if (!animatedOnce && !shown.isEmpty()) {
@@ -263,7 +263,7 @@ public class CasesFragment extends Fragment {
 
     /** Long-press a row: DELETE after confirming in an AlertDialog (Lab 12). */
     private void confirmDelete(CaseRecord record) {
-        new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Receipt_Dialog_Destructive)
+        new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Shelf_Dialog_Destructive)
                 .setTitle(R.string.delete_title)
                 .setMessage(record.getOwnerName() + " ·\u2002CMP " + record.getComplaintId() + "\n\n"
                         + getString(R.string.delete_body))
