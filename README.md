@@ -55,7 +55,7 @@ The full project document (aim, objectives, scope, use cases, architecture, test
 
 - Sign up, log in and log out with Firebase Authentication. The splash screen checks the auth state and skips straight to Home for a signed-in user.
 - Full create, read, update and delete on cases in Cloud Firestore. A case holds the complaint ID, ASINs, complaint type, rights owner, owner email, store, notes, status and four timestamps.
-- A Home dashboard that names how many follow-ups are due today, picks the single most urgent case, and shows open cases, due follow-ups, the oldest open case and the retraction rate.
+- A Home dashboard that names how many follow-ups are due today, puts the single most urgent case on a yellow "due now" label, and sums up open cases, due follow-ups, the oldest open case and the retraction rate in one sentence.
 - A Cases list with search by owner, ASIN or complaint ID, status filters with live counts, and three sort orders that are remembered between launches.
 - A status flow with eight states. The app only offers the moves that make sense from the current state, so a case cannot jump from New to Cleared.
 - Four polite email templates (first request, follow-up, how to submit, thank you). The chosen template is filled with the case details and opened in the user's own email app.
@@ -70,17 +70,17 @@ The app has 14 screens: 10 activities and 4 fragments.
 
 | Screen | Type | What it does |
 |---|---|---|
-| Splash | Activity | Stamps the logo on, then routes to Home, Welcome or Login |
+| Splash | Activity | Drops the logo in, then routes to Home, Welcome or Login |
 | Welcome | Activity | First launch only; shows what the app does |
 | Login | Activity | Email and password sign in, remember email, password reset |
 | Sign up | Activity | Validated registration and the Firestore profile |
 | Main | Activity | Hosts the bottom navigation and the four tabs |
-| Home | Fragment | Due today, next pickup, tally, recent cases |
+| Home | Fragment | What is due today, the yellow due-now label, a one-line tally, recent cases |
 | Cases | Fragment | Search, filter, sort, list and the new case button |
 | Owners | Fragment | The live shared directory |
 | Profile | Fragment | Profile, settings, logout and delete account |
 | Case form | Activity | Add a case or edit one (pre-filled) |
-| Case detail | Activity | Status, progress line, actions, timeline, delete |
+| Case detail | Activity | Status tag, age, six-step progress rule, allowed moves, timeline, delete |
 | Template picker | Activity | Choose an email, preview it, open Gmail |
 | Owner detail | Activity | Shared numbers and your own cases with that owner |
 | Edit profile | Activity | Update the Firestore profile |
@@ -91,7 +91,7 @@ The app has 14 screens: 10 activities and 4 fragments.
 |---|---|---|
 | 1 and 2 | Java concepts | Model classes with constructors, getters and setters (`model/`); an enum with fields (`CaseStatus`); `HashMap` of allowed moves in `StatusRules`; `ArrayList` in every adapter and filter; `try`/`catch` around Firestore parsing, the email Intent and notifications |
 | 3 | First Android app | XML layouts with `TextView`, `EditText` and `Button`; `findViewById` and `setOnClickListener` in every screen; Toast after each action |
-| 4 | ImageView, Intent, lifecycle, wave UI | Local vector images (logo, icons) and online avatars loaded with Glide; explicit Intents with back navigation; `onResume` refreshes Home, Case detail and Profile; the getwaves.io wave background on Splash, Welcome, Login and Sign up |
+| 4 | ImageView, Intent, lifecycle, wave UI | Local vector images (logo, icons) and online avatars loaded with Glide; explicit Intents with back navigation; `onResume` refreshes Home, Case detail and Profile; the sticker-roll wave background (`wave_shelf.xml`) on Splash, Welcome, Login and Sign up |
 | 5 | Splash, icon, Intent data, sign up and sign in | Animated splash (`AnimationUtils` and `Handler.postDelayed`); custom adaptive launcher icon; validated Sign up and Login; Sign up sends the email to Login with `putExtra` and Login reads it with `getStringExtra` |
 | 6 | Bottom navigation and fragments | `BottomNavigationView` with four vector icons and four fragments loaded by `getSupportFragmentManager().beginTransaction().replace()` |
 | 7 | RecyclerView, ListView, ScrollView | Four RecyclerViews with model, Adapter and ViewHolder (`CaseAdapter`, `OwnerAdapter`, `TimelineAdapter`, `TemplateAdapter`); `MaterialCardView` items with click and long-click; ScrollView on the forms and the detail screens |
