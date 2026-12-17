@@ -27,10 +27,10 @@ The app gives each complaint its own case. You log it, send the request from you
 
 Semester project for Mobile Application Development (CS02310), BS Software Engineering, 7th semester, Fall 2026, Section S, The University of Lahore. Instructor: Muhammad Arslan.
 
-| Name | SAP ID |
-|---|---|
-| Abu Huraira | 70145777 |
-| Sania Shafiq | 70146868 |
+| Name | SAP ID | GitHub |
+|---|---|---|
+| Abu Huraira | 70145777 | [abuhuraira99](https://github.com/abuhuraira99) |
+| Sania Shafiq | 70146868 | [sania-shafiq](https://github.com/sania-shafiq) |
 
 Repository: https://github.com/abuhuraira99/CS02310-RetractIQ-7S
 
